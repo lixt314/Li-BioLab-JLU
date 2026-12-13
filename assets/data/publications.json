@@ -283,8 +283,8 @@
     "url": "https://doi.org/10.1038/s41467-023-36134-7",
     "area": "single-cell",
     "method": "scMGCA",
-    "featured": false,
-    "summary_en": ""
+    "featured": true,
+    "summary_en": "A graph-based model for identifying cell populations and interpreting gene-expression patterns across single-cell datasets."
   },
   {
     "id": "dynamic-ensemble-pruning",

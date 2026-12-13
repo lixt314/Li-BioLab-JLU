@@ -98,11 +98,11 @@ def direction_cards(base='./'):
 
 def selected_papers():
     rows=[]
-    chosen=['mental-health-review','omidos','scmagca','bridge','garden','scagde','hdrnet','4d-atlas','scsuperannotator','deepnanohic']
+    chosen=['mental-health-review','omidos','scmagca','bridge','garden','scagde','hdrnet','scmgca','4d-atlas','scsuperannotator','deepnanohic']
     venues={'Nature Mental Health','PNAS','Nature Communications','Nucleic Acids Research'}
     featured=[PAPER_MAP[x] for x in chosen if x in PAPER_MAP and PAPER_MAP[x]['venue'] in venues]
     for p in PAPERS:
-        if p['featured'] and p['venue'] in venues and p not in featured and len(featured)<10: featured.append(p)
+        if p['featured'] and p['venue'] in venues and p not in featured and len(featured)<len(chosen): featured.append(p)
     for p in featured:
         label = p['method'] or p.get('display_label','Research')
         rows.append(f'''<article class="selected-paper"><div class="paper-meta"><strong>{escape(label)}</strong><span class="venue">{escape(p['venue'])} · {p['year']}</span></div><div class="paper-main"><h3>{external(p['url'],p['title'])}</h3>{t(p['summary_en'],'p')}</div><div class="paper-action">{external(p['url'],'Paper','text-link')}</div></article>''')

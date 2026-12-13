@@ -12,7 +12,7 @@ Academic website for **Decoding Cell Function with AI**, led by Xiangtao Li at *
 - Epigenomic regulation & 3D genomes
 - RNA regulation & molecular recognition
 
-The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, ten representative publications, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. It uses static HTML, CSS and JavaScript with no client-side dependencies, third-party font requests or analytics.
+The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, eleven representative publications, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. It uses static HTML, CSS and JavaScript with no client-side dependencies, third-party font requests or analytics.
 
 ## Update the content
 
@@ -20,7 +20,7 @@ The site provides English pages with a Chinese PhD recruitment notice, four illu
 - **Research stories and figure captions:** edit `assets/data/research.json`. Each direction contains the scientific question, two source-backed research stories, original figures and related publication IDs.
 - **Group and member profiles:** edit `assets/data/members.json`. Each member has a stable ID, name, research overview, publication IDs and optional photo. A profile is generated at `/group/<id>/`; the PI retains the existing `/cv/` URL. Do not infer current positions or degrees from paper authorship.
 - **Homepage, biography, recruitment and contact text:** edit `scripts/build_academic_site.py`.
-- **Selected publications:** use the ten chosen IDs in `selected_papers()` and keep their `featured` flags and English summaries in the bibliography in sync. The homepage selection is limited to Nature Mental Health, PNAS, Nature Communications and Nucleic Acids Research, displayed in that order.
+- **Selected publications:** use the eleven chosen IDs in `selected_papers()` and keep their `featured` flags and English summaries in the bibliography in sync. The homepage selection is limited to Nature Mental Health, PNAS, Nature Communications and Nucleic Acids Research, displayed in that order.
 - **Paper figures:** original assets and license notes are in `assets/figures/`. Source URLs, attribution, license and modification status are retained in `research.json` and displayed beside each figure.
 - **Appearance:** edit `assets/css/academic.css`.
 - **Navigation and publication filters:** edit `assets/js/academic.js`.
