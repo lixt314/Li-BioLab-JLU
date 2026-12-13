@@ -14,7 +14,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_URL = 'https://lixt314.github.io/Li-BioLab-JLU/'
-ASSET_VERSION = '20261213-computational-biology'
+ASSET_VERSION = '20261213-research-program'
 PAPERS = json.loads((ROOT / 'assets/data/publications.json').read_text(encoding='utf-8'))
 PAPER_MAP = {p['id']: p for p in PAPERS}
 RESEARCH = json.loads((ROOT / 'assets/data/research.json').read_text(encoding='utf-8'))
@@ -108,6 +108,14 @@ def direction_cards(base='./', compact=False):
         cards.append(f'''<article class="research-card" id="{d['id']}"><div class="research-top"><svg class="research-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">{ICONS[d['id']]}</svg><h3><a href="{direction_url}">{escape(d['en'])}</a></h3></div>{t(d['question_en'],'p','class="research-question"')}{detail}<a class="direction-link" href="{direction_url}" aria-label="Explore {escape(d['en'],quote=True)}">Explore this direction</a></article>''')
     return '<div class="research-grid">'+''.join(cards)+'</div>'
 
+def home_research():
+    directions=[]
+    for number,direction in enumerate(DIRECTIONS,1):
+        title_id='program-'+direction['id']+'-title'
+        question_id='program-'+direction['id']+'-question'
+        directions.append(f'''<a class="program-direction" id="{direction['id']}" href="./research/{direction['id']}/" aria-labelledby="{title_id}" aria-describedby="{question_id}"><span class="program-number" aria-hidden="true">{number:02d}</span><div class="program-direction-copy"><h3 id="{title_id}">{escape(direction['en'])}</h3><p id="{question_id}">{escape(direction['question_en'])}</p></div><span class="program-arrow" aria-hidden="true">↗</span></a>''')
+    return f'''<section class="section home-research" id="research" aria-labelledby="research-heading"><div class="container program-layout"><div class="program-intro"><p class="eyebrow">Research program</p><h2 id="research-heading">From molecular regulation to <em>tissue function.</em></h2><p class="program-summary">We connect molecular measurements with cell states and tissue organization.</p><a class="program-overview" href="./research/">Explore our research<span aria-hidden="true">↗</span></a></div><nav class="program-directions" aria-label="Research directions">{''.join(directions)}</nav></div></section>'''
+
 def selected_papers(paper_ids=None, summaries=True):
     rows=[]
     chosen=paper_ids if paper_ids is not None else ['mental-health-review','omidos','scmagca','bridge','garden','scagde','hdrnet','scmgca','4d-atlas','scsuperannotator','deepnanohic']
@@ -156,7 +164,7 @@ def resources(base='./'):
 def home():
     return f'''
 <section class="hero"><div class="container hero-grid"><div class="hero-copy">{t('Xiangtao Li · Jilin University','p','class="eyebrow"')}<h1>{t('Decoding cell function')} <em>{t('with AI.')}</em></h1>{t('We study how molecular regulation shapes cell states and tissue function. Our group develops computational methods for single-cell and spatial omics, chromatin organization and RNA regulation.','p')}<div class="actions">{nav_link('#research','Research') .replace('<a ','<a class="button" ',1)}{nav_link('./publications_Xiangtao/','View publications').replace('<a ','<a class="button secondary" ',1)}</div></div><figure class="hero-figure"><img src="./assets/visuals/research-overview.svg" width="640" height="560" alt="Conceptual illustration connecting cell states, tissue organization, chromatin architecture and RNA recognition."></figure></div></section>
-<section class="section home-research" id="research"><div class="container"><div class="section-heading"><div>{t('Research program','p','class="eyebrow"')}{t('From molecular regulation to tissue function.','h2')}</div>{nav_link('./research/','Explore our research').replace('<a ','<a class="text-link" ',1)}</div>{direction_cards(compact=True)}</div></section>
+{home_research()}
 {recent_news()}
 <section class="section selected-section" id="publications"><div class="container"><div class="section-heading"><div>{t('Selected publications','p','class="eyebrow"')}{t('Recent & selected work','h2')}</div>{nav_link('./publications_Xiangtao/','All publications').replace('<a ','<a class="text-link" ',1)}</div>{selected_papers()}</div></section>
 <section class="section home-contact" id="contact"><div class="container home-contact-grid"><div><h2>Contact & opportunities</h2><a class="email-link" href="mailto:lixt314@jlu.edu.cn">lixt314@jlu.edu.cn</a><p class="home-quick-links"><a href="./group/">Meet the group</a><a href="./cv/">About Xiangtao Li</a></p></div><aside class="home-admissions" lang="zh-CN" aria-labelledby="home-phd-heading"><h3 id="home-phd-heading">博士招生｜2027 年 9 月入学</h3><p>吉林大学每年有 <strong>2 个博士招生名额</strong>；东北师范大学现有 <strong>1 个博士招生名额</strong>。</p><a class="text-link" href="./contact/#phd-admissions">招生与联系方式</a></aside></div></section>'''
