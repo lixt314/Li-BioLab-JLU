@@ -12,7 +12,21 @@ Academic website for **Decoding Cell Function with AI**, led by Xiangtao Li at *
 - Epigenomic regulation & 3D genomes
 - RNA regulation & molecular recognition
 
-The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, eleven representative publications, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. It uses static HTML, CSS and JavaScript with no client-side dependencies, third-party font requests or analytics.
+The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, eleven representative publications, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. It uses static HTML, CSS and JavaScript with no JavaScript library dependencies or third-party font requests. A single Flag Counter image in the shared footer provides public visitor geography and page-view statistics.
+
+## Visitor statistics
+
+- **Public report:** https://info.flagcounter.com/fzfF
+- **Counter:** `fzfF` on the provider's `s05` server, created for this website on 13 December 2026. Preserve this ID and server when changing the appearance; creating a new counter starts a separate history.
+- **Embed:** `VISITOR_MAP_URL` in `scripts/build_academic_site.py` is the official generated Flag Map URL. The `pageviews_1` option displays the cumulative page-view count. The footer uses one image request per normal page, including research and group profiles, and none on legacy redirect pages.
+- **Scope:** country/region estimates from the visitor's network address; the free plan does not provide city-level reports. Page views count image loads and can include repeat visits. Country visitor totals use the provider's default daily deduplication, so they are not a lifetime count of distinct people. Image caches, blockers and bots can affect the totals. Initial visits include setup and verification.
+- **Timing:** the free map image can lag by about five minutes. New reports may take up to 48 hours to fill their initial charts. History begins with this new counter; the old MapMyVisitors counter in the unused Jekyll template belongs to a different website URL.
+- **Access:** this is a free counter created without email registration. Its report is public and needs no login. The provider does not offer later registration for counters created this way; keep the report link and embed URL in this repository. Appearance can still be adjusted using the documented URL parameters.
+- **Privacy and retention:** the provider states that the embedded image uses no cookies and the free counter retains country/region and date aggregates, not raw visitor IP logs. Its own report pages may contain advertising/cookies. Free counters without a new visitor for 30 days may be deleted by the provider.
+
+Provider documentation: [FAQ and display parameters](https://www.flagcounter.com/faq.html) · [Privacy policy](https://www.flagcounter.com/privacy.html). Removing `visitor_statistics()` from the shared footer stops new collection by this site.
+
+The **Research code** cards link to the group's organization: https://github.com/CodeBio-JLU.
 
 ## Update the content
 
@@ -82,7 +96,7 @@ Original Jekyll template sources remain in the repository for reference and roll
 
 ## Validation and rollback
 
-The site is checked in a browser for desktop and 390 px mobile layouts, mobile navigation, keyword search and research-area/year filters. Research and member links are checked at both directory depths. The latest content update has 20 HTML pages, 8 original paper figures, 10 homepage selections and 46 bibliography records. Static validation checks the production pages, internal links, anchors, unique IDs and required image/input labels.
+The site is checked in a browser for desktop and 390 px mobile layouts, mobile navigation, keyword search and research-area/year filters. Research and member links are checked at both directory depths. The latest content update has 20 HTML pages, 8 original paper figures, 11 homepage selections and 46 bibliography records. Static validation checks the production pages, internal links, anchors, unique IDs and required image/input labels.
 
 To restore the previous website, revert the complete redesign commit, including `.nojekyll` and the new static entry points, and let GitHub Pages deploy the resulting commit. Do not remove `.nojekyll` alone while leaving conflicting static pages in place.
 
