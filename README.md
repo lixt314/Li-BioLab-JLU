@@ -1,25 +1,29 @@
 
 # Xiangtao Li · Li Lab
 
-Academic website for computational biology and interpretable artificial intelligence.
+Academic website for **Decoding Cell Function with AI**, led by Xiangtao Li at **Jilin University**. Northeast Normal University is retained as an additional affiliation.
 
 **Website:** https://lixt314.github.io/Li-BioLab-JLU/
 
 ## Research program
 
-- Single-cell multiomics & cell states / 单细胞多组学与细胞状态
-- Spatial omics & tissue organization / 空间组学与组织结构
-- Epigenomic regulation & 3D genomes / 表观遗传调控与三维基因组
-- RNA regulation & molecular recognition / RNA 调控与分子识别
+- Single-cell multiomics & cell states
+- Spatial omics & tissue organization
+- Epigenomic regulation & 3D genomes
+- RNA regulation & molecular recognition
 
-The site provides English and Chinese versions, a searchable bibliography, selected research, academic biography, service, resources and contact details. It uses static HTML, CSS and JavaScript with no client-side dependencies, third-party font requests or analytics.
+The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, ten representative publications, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. It uses static HTML, CSS and JavaScript with no client-side dependencies, third-party font requests or analytics.
 
 ## Update the content
 
-- **Publications:** edit `assets/data/publications.json`. A paper has a stable `id`, year, title, authors, venue, DOI or discovery URL, research area, optional method name and optional bilingual summary.
-- **Research, biography, recruitment and contact text:** edit the bilingual strings in `scripts/build_academic_site.py`.
+- **Publications:** edit `assets/data/publications.json`. A paper has a stable `id`, year, title, authors, venue, DOI or discovery URL, research area, optional method name and optional English summary.
+- **Research stories and figure captions:** edit `assets/data/research.json`. Each direction contains the scientific question, two source-backed research stories, original figures and related publication IDs.
+- **Group and member profiles:** edit `assets/data/members.json`. Each member has a stable ID, name, research overview, publication IDs and optional photo. A profile is generated at `/group/<id>/`; the PI retains the existing `/cv/` URL. Do not infer current positions or degrees from paper authorship.
+- **Homepage, biography, recruitment and contact text:** edit `scripts/build_academic_site.py`.
+- **Selected publications:** use the ten chosen IDs in `selected_papers()` and keep their `featured` flags and English summaries in the bibliography in sync.
+- **Paper figures:** original assets and license notes are in `assets/figures/`. Source URLs, attribution, license and modification status are retained in `research.json` and displayed beside each figure.
 - **Appearance:** edit `assets/css/academic.css`.
-- **Navigation, language switching and publication filters:** edit `assets/js/academic.js`.
+- **Navigation and publication filters:** edit `assets/js/academic.js`.
 - **Research illustration:** edit `assets/visuals/research-overview.svg`. This is a conceptual illustration, not experimental data.
 
 Run from the repository root:
@@ -34,7 +38,7 @@ The script refreshes the production HTML files in the repository root and genera
 
 The initial redesigned bibliography retains the 46 distinct entries from the previous public website and links to Google Scholar for the complete publication record. It does not imply that these are all of the group's publications. Corresponding authors are marked with `*`.
 
-Selected recent entries link to verified publisher DOI records. Entries without a verified DOI use an exact-title Google Scholar search and are labeled **Find paper / 检索论文**. The list removes one duplicated 2021 Briefings in Bioinformatics entry and corrects the published year of scSuperAnnotator (2026) and the two AAAI entries (2023 and 2022). The scMAGCA, GARDEN and scMGCA author lists follow their publication records.
+Selected recent entries link to verified publisher DOI records. Entries without a verified DOI use an exact-title Google Scholar search and are labeled **Find paper**. The list removes one duplicated 2021 Briefings in Bioinformatics entry and corrects the published year of scSuperAnnotator (2026) and the two AAAI entries (2023 and 2022). The scMAGCA, GARDEN and scMGCA author lists follow their publication records.
 
 Useful primary records:
 
@@ -57,6 +61,12 @@ The redesign keeps these entry points:
 | --- | --- |
 | `/` | Homepage |
 | `/research/` | Research directions |
+| `/research/single-cell/` | Single-cell multiomics story |
+| `/research/spatial/` | Spatial omics story |
+| `/research/epigenomics/` | Epigenomic regulation story |
+| `/research/rna/` | RNA regulation story |
+| `/group/` | Group directory |
+| `/group/yunhe-wang/`, `/group/zhuohan-yu/`, `/group/yuning-yang/` | Member profiles |
 | `/publications_Xiangtao/` | Searchable publication list |
 | `/cv/` | Academic biography |
 | `/Professional/` | Academic service |
@@ -72,6 +82,18 @@ Original Jekyll template sources remain in the repository for reference and roll
 
 ## Validation and rollback
 
-The redesign was checked in a browser for desktop layout, a 390 px mobile layout, English/Chinese switching, mobile navigation, keyword search and combined research-area/year filters. Static validation checks the production pages, internal links, anchors, unique IDs and required image/input labels.
+The site is checked in a browser for desktop and 390 px mobile layouts, mobile navigation, keyword search and research-area/year filters. Research and member links are checked at both directory depths. The latest content update has 20 HTML pages, 8 original paper figures, 10 homepage selections and 46 bibliography records. Static validation checks the production pages, internal links, anchors, unique IDs and required image/input labels.
 
 To restore the previous website, revert the complete redesign commit, including `.nojekyll` and the new static entry points, and let GitHub Pages deploy the resulting commit. Do not remove `.nojekyll` alone while leaving conflicting static pages in place.
+
+## PhD recruitment
+
+The shared recruitment notice on the homepage and contact page remains in Chinese. It announces one PhD place at Northeast Normal University for September 2027 entry, with enquiries directed to lixt314@nenu.edu.cn. All other public page content and controls are in English.
+
+## Group profiles
+
+The directory includes Xiangtao Li, Yunhe Wang, Zhuohan Yu and Yuning Yang, as supplied by the site owner. Xiangtao Li uses the existing `Xiangtao.png` portrait. The other profiles use name initials until individual photos are supplied. Research summaries and publication associations were checked against the full author names in primary publication records; no unconfirmed position, degree, contact address or enrollment year is displayed.
+
+## Reproduced figures
+
+Eight complete published figures illustrate the four research directions. All figures preserve the original pixel content and are displayed proportionally without cropping, relabeling or overlays. Four images are stored locally with their original bytes. Four larger figures are displayed directly from their verified official publisher image URLs. Each page provides a short explanation, source link, attribution, license link and full-size image link. See `assets/figures/README.md` for the source index. The homepage illustration is a separate conceptual SVG and is labeled accordingly.

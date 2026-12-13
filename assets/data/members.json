@@ -1,0 +1,75 @@
+[
+  {
+    "id": "xiangtao-li",
+    "name": "Xiangtao Li",
+    "principal_investigator": true,
+    "photo": "Xiangtao.png",
+    "summary": "Xiangtao Li leads research on artificial intelligence for decoding cell function, connecting molecular regulation with cellular states and tissue organization.",
+    "profile": "cv/"
+  },
+  {
+    "id": "yunhe-wang",
+    "name": "Yunhe Wang",
+    "focus": "Single-cell multiomics & interpretable AI",
+    "areas": [
+      "single-cell",
+      "rna"
+    ],
+    "bio": [
+      "Yunhe Wang’s published research includes interpretable integration of single-cell molecular measurements and computational modeling of RNA–protein interactions.",
+      "The scMAGCA study combines molecular layers to characterize cell states and regulatory programs. Related work with HDRNet investigates how RNA sequence and structure inform protein binding across cellular conditions."
+    ],
+    "paper_ids": [
+      "scmagca",
+      "hdrnet"
+    ],
+    "evidence_sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/42140898/",
+      "https://pubmed.ncbi.nlm.nih.gov/37884495/"
+    ]
+  },
+  {
+    "id": "zhuohan-yu",
+    "name": "Zhuohan Yu",
+    "focus": "Single-cell & spatial transcriptomics",
+    "areas": [
+      "single-cell",
+      "spatial"
+    ],
+    "bio": [
+      "Zhuohan Yu’s published research connects graph representation learning with single-cell and spatial transcriptomic analysis.",
+      "scMGCA links cell relationships and gene-expression measurements to cellular heterogeneity and molecular interpretation. stDCL brings this approach into tissue context, combining expression and spatial information to characterize tissue domains and associated genes."
+    ],
+    "paper_ids": [
+      "scmgca",
+      "stdcl"
+    ],
+    "evidence_sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/36697410/",
+      "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202410081"
+    ]
+  },
+  {
+    "id": "yuning-yang",
+    "name": "Yuning Yang",
+    "focus": "RNA regulation & biological language models",
+    "areas": [
+      "rna",
+      "single-cell"
+    ],
+    "bio": [
+      "Yuning Yang’s published research includes representation learning for RNA regulation and computational analysis of cellular heterogeneity.",
+      "3UTRBERT learns from human messenger-RNA 3′ untranslated regions and is adapted to protein-binding, RNA-modification and localization tasks. HDRNet investigates RNA–protein recognition across cellular conditions; collaborative work with scMGCA connects cell-state analysis with gene-expression programs."
+    ],
+    "paper_ids": [
+      "3utrbert",
+      "hdrnet",
+      "scmgca"
+    ],
+    "evidence_sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/39159140/",
+      "https://pubmed.ncbi.nlm.nih.gov/37884495/",
+      "https://pubmed.ncbi.nlm.nih.gov/36697410/"
+    ]
+  }
+]

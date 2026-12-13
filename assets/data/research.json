@@ -1,0 +1,404 @@
+[
+  {
+    "id": "single-cell",
+    "kicker": "Single-cell Multiomics & Cell States",
+    "headline": "Reading cell states across molecular layers",
+    "standfirst": "We develop interpretable models that connect molecular measurements to cellular identity, regulatory programs, and changes associated with development and disease.",
+    "question": "How can several incomplete views of a cell reveal the molecular programs that shape its function?",
+    "motivation": [
+      "A cell's transcriptome, chromatin accessibility, and surface proteins provide different views of its biological state. Each measurement is incomplete and noisy. Differences between technologies and samples further complicate comparisons, while a single measurement captures only one moment in a changing regulatory process.",
+      "Our work addresses two connected questions: how to learn useful cell representations from sparse observations, and how to integrate molecular layers without erasing their distinct information. The goal is to connect cell populations to interpretable molecular features that can guide biological investigation."
+    ],
+    "stories": [
+      {
+        "title": "From sparse measurements to interpretable cell states",
+        "paragraphs": [
+          "scMGCA combines gene-expression measurements with a graph of relationships among cells. Its learned representation supports cell grouping and comparison across datasets, while feature interpretation connects the representation back to genes and pathways. The published pancreatic cancer analysis illustrates how this approach can characterize cell populations and their associated expression programs.",
+          "scMAGCA extends this line of work to multiple molecular layers, including RNA, chromatin accessibility, and antibody-derived protein measurements. Its published applications resolve immune populations and neuronal subtypes in an Alzheimer's disease mouse model, and prioritize kidney-cancer markers with supporting experimental measurements. These examples connect an integrated cell representation to specific biological questions."
+        ],
+        "paper_ids": [
+          "scmgca",
+          "scmagca"
+        ],
+        "figure": {
+          "path": "assets/figures/single-cell/scmgca-figure-1.png",
+          "alt": "Published scMGCA architecture showing a cell graph, graph convolutional encoder, expression and graph reconstruction, clustering, and downstream gene interpretation.",
+          "caption": "The published scMGCA framework links gene-expression measurements and cell relationships to a shared representation for clustering, visualization, and molecular interpretation. Panels show graph construction, model architecture, and downstream applications.",
+          "paper_id": "scmgca",
+          "figure_label": "Figure 1",
+          "source_url": "https://www.nature.com/articles/s41467-023-36134-7/figures/1",
+          "article_url": "https://doi.org/10.1038/s41467-023-36134-7",
+          "download_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-023-36134-7/MediaObjects/41467_2023_36134_Fig1_HTML.png",
+          "attribution": "Yu et al., Nature Communications 14, 400 (2023), Figure 1. Copyright the authors.",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "None. Original publisher image reproduced in full; display scaling only.",
+          "width": 1500,
+          "height": 1569,
+          "sha256": "b450b6bf42eb70980110b313ddcc41ea7c2ad706f92b2e53e3b77bdcc5ee2de8",
+          "credit": "Yu et al., Nature Communications 14, 400 (2023), Figure 1. Copyright the authors."
+        }
+      },
+      {
+        "title": "Keeping shared and modality-specific regulation visible",
+        "paragraphs": [
+          "Molecular layers do not always change together. OmiDos therefore learns both shared and modality-specific representations instead of describing every signal through one common space. This separation provides complementary views of cell identity and regulatory variation, including when RNA and chromatin measurements lack cell-level pairing.",
+          "In developing mouse secondary palate, the analysis highlighted a candidate distal regulatory relationship near Muc4 in epithelial cells. Chromatin accessibility, reference DNase evidence, and expression patterns supported its interpretation. The example shows how integration can generate a focused regulatory hypothesis, while preserving the distinction between a computational association and an experimentally established mechanism."
+        ],
+        "paper_ids": [
+          "omidos"
+        ],
+        "figure": {
+          "path": "assets/figures/single-cell/omidos-figure-3.jpg",
+          "alt": "Original OmiDos result figure comparing cell representations and showing shared and private epithelial-cell embeddings, chromatin accessibility near Muc4, DNase reference tracks, and gene expression in developing mouse secondary palate.",
+          "caption": "OmiDos links integrated cell representations to regulatory hypotheses. Blood-cell analyses appear at left (A–C); the developing mouse secondary-palate analysis (D–K) compares shared and private representations and examines accessibility, reference evidence, and expression around Muc4.",
+          "paper_id": "omidos",
+          "figure_label": "Figure 3",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13012111/#fig03",
+          "article_url": "https://doi.org/10.1073/pnas.2519870123",
+          "download_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13012111/supplementaryFiles",
+          "archive_entry": "pnas.2519870123fig03.jpg",
+          "attribution": "Fan et al., PNAS 123, e2519870123 (2026), Figure 3. Copyright the authors; published by PNAS.",
+          "license": "CC BY-NC-ND 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "changes": "None. Original Europe PMC image reproduced in full; display scaling only.",
+          "width": 805,
+          "height": 470,
+          "sha256": "062898eb786ba66d28395fc810d04e7fb07f69d0c7370f5da70a0bbff4102ffe",
+          "credit": "Fan et al., PNAS 123, e2519870123 (2026), Figure 3. Copyright the authors; published by PNAS."
+        }
+      }
+    ],
+    "outlook": {
+      "title": "Toward a functional view of cellular variation",
+      "paragraphs": [
+        "Within our broader theme, Decoding Cell Function with AI, this direction aims to connect cell identity to candidate regulatory programs, identify differences that merit experimental follow-up, and retain informative signals that a single integrated view may conceal."
+      ]
+    },
+    "paper_ids": [
+      "scmagca",
+      "omidos",
+      "scmgca"
+    ],
+    "evidence_sources": [
+      {
+        "paper_id": "scmgca",
+        "url": "https://www.nature.com/articles/s41467-023-36134-7",
+        "doi": "10.1038/s41467-023-36134-7",
+        "scope": "Model design, interpretation, pancreatic cancer analysis, Figure 1, and CC BY 4.0 license were checked in the official publisher HTML."
+      },
+      {
+        "paper_id": "scmagca",
+        "url": "https://www.nature.com/articles/s41467-026-73055-7",
+        "doi": "10.1038/s41467-026-73055-7",
+        "scope": "Multimodal inputs and immune, Alzheimer mouse model, and kidney-cancer applications were checked in the official publisher HTML and the PMC record."
+      },
+      {
+        "paper_id": "scmagca",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13376942/",
+        "doi": "10.1038/s41467-026-73055-7",
+        "scope": "Search-accessible full-text description and figure captions."
+      },
+      {
+        "paper_id": "omidos",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13012111/fullTextXML",
+        "doi": "10.1073/pnas.2519870123",
+        "scope": "Authoritative article XML: shared/private modeling, unpaired data, candidate Muc4 cis-regulatory element, Figure 3 caption, and CC BY-NC-ND 4.0 license."
+      }
+    ],
+    "implementation_notes": [
+      "Show both figures without cropping, recoloring, annotations, or panel extraction; provide the attribution, original figure link, and license link.",
+      "The OmiDos figure is the original 805 by 470 pixel image from the official archive. Do not synthesize or upscale scientific detail.",
+      "The source figure captions were paraphrased for this page. Original figures themselves are unchanged.",
+      "The narrative intentionally describes the Muc4 relationship as a candidate supported by computational and reference evidence. It does not claim causal validation."
+    ]
+  },
+  {
+    "id": "spatial",
+    "kicker": "Spatial omics & tissue organization",
+    "headline": "Decoding cell function in tissue context",
+    "standfirst": "We develop spatial learning methods and atlas resources to connect cellular states with their anatomical neighborhoods, disease-associated microenvironments and changes over biological time.",
+    "question": "Where do functional cell states emerge, and how does their tissue context change?",
+    "motivation": [
+      "Cell function depends on where a cell is located, which cells surround it and the biological stage of the tissue. Spatial omics preserves this context, but sparse measurements and dominant tissue patterns can obscure small, biologically meaningful populations. The challenge is to resolve these local differences while retaining the organization of the tissue.",
+      "Our work connects molecular variation with tissue structure. stDCL combines gene expression and spatial information through dual graph contrastive learning, supporting spatial-domain identification and interpretation of region-associated genes. GARDEN extends this research toward rare disease-associated populations, while 4D-atlas makes spatial programs accessible across biological stages."
+    ],
+    "stories": [
+      {
+        "title": "Resolving rare immune microenvironments",
+        "paragraphs": [
+          "GARDEN combines dynamic graph attention with spatially aware contrastive learning to resolve subtle local differences. In nasopharyngeal carcinoma, it identified small, dispersed tertiary lymphoid structures that agreed with pathologist annotations. This brings immune microenvironments that occupy only a small fraction of a tissue into molecular analysis.",
+          "The analysis links these regions to inferred cell composition, immune-response genes and predicted communication patterns. Differences among samples reveal distinct local immune states and suggest concrete questions for experimental follow-up. The biological objective is to understand how the organization of rare cell populations relates to the surrounding tumor."
+        ],
+        "paper_ids": [
+          "garden"
+        ],
+        "figure": {
+          "alt": "Published GARDEN result figure comparing histological annotations and spatial-domain maps in three nasopharyngeal carcinoma samples, followed by inferred cell proportions and immune analyses.",
+          "caption": "GARDEN maps tertiary lymphoid structures in nasopharyngeal carcinoma. Histological annotations and inferred spatial domains are accompanied by cell-composition, immune-expression and communication analyses. Complete published figure from Zhang et al., Nature Communications (2026).",
+          "paper_id": "garden",
+          "figure_label": "Figure 7",
+          "source_url": "https://www.nature.com/articles/s41467-026-68500-6/figures/7",
+          "doi": "10.1038/s41467-026-68500-6",
+          "license": "CC BY-NC-ND 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12917120/",
+          "changes": "None. The complete original publisher image is displayed directly from the publisher CDN.",
+          "attribution": "© The Author(s) 2026. Zhang et al., Nature Communications 17, 1792 (2026).",
+          "width": 2000,
+          "height": 2467,
+          "credit": "© The Author(s) 2026. Zhang et al., Nature Communications 17, 1792 (2026).",
+          "external_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-026-68500-6/MediaObjects/41467_2026_68500_Fig7_HTML.png",
+          "sha256": "84c75e4d4b9879a9d5691ccb7d841caf66632c3fee770dfce80e09495db26c42"
+        }
+      },
+      {
+        "title": "Following tissue programs through space and time",
+        "paragraphs": [
+          "4D-atlas organizes published spatial transcriptomic datasets into a resource for examining three-dimensional tissues across discrete biological stages. Its analytical modules connect tissue structure with spatial gene modules, pathway activity, regulatory networks, cell communication and temporal expression. This extends the questions that can be asked of an individual tissue section.",
+          "An application to mouse heart development compares anatomical distributions and molecular programs from embryonic day E9.5 to E14.5. Heart-associated gene modules reveal both shared cardiac functions and stage-specific patterns; pathway and transcription-factor analyses add spatially resolved hypotheses about regulation. The resource links these comparisons to their underlying datasets and annotations."
+        ],
+        "paper_ids": [
+          "4d-atlas"
+        ],
+        "figure": {
+          "path": "assets/figures/spatial/4d-atlas-figure3.jpeg",
+          "alt": "Published 4D-atlas example showing mouse heart anatomy across E9.5 to E14.5, spatial gene modules, inferred pathway activity, transcription-factor networks and temporal gene-expression patterns.",
+          "caption": "4D-atlas illustrates mouse heart development across six embryonic stages, combining spatial anatomy with gene modules, inferred signaling activity, transcription-factor analysis and temporal expression. Complete published figure from Zhao et al., Nucleic Acids Research (2026).",
+          "paper_id": "4d-atlas",
+          "figure_label": "Figure 3",
+          "source_url": "https://academic.oup.com/view-large/figure/582711250/gkag1039fig3.jpg",
+          "doi": "10.1093/nar/gkag1039",
+          "license": "CC BY-NC 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "license_evidence_url": "https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkag1039/8986575",
+          "changes": "None. The complete publisher-provided image is reproduced without cropping or alteration.",
+          "attribution": "© The Author(s) 2026. Zhao et al., Nucleic Acids Research, gkag1039 (2026).",
+          "width": 520,
+          "height": 709,
+          "credit": "© The Author(s) 2026. Zhao et al., Nucleic Acids Research, gkag1039 (2026)."
+        }
+      }
+    ],
+    "outlook": {
+      "title": "From spatial patterns to testable biology",
+      "paragraphs": [
+        "Our aim is to turn tissue maps into reproducible questions about cell function: which local programs distinguish a disease-associated region, where those programs are active, and how they vary across stages or samples. We pursue interpretable models and accessible resources that help researchers select the cells, regions and molecular relationships to investigate experimentally."
+      ]
+    },
+    "paper_ids": [
+      "garden",
+      "stdcl",
+      "4d-atlas"
+    ],
+    "sources": [
+      {
+        "paper_id": "garden",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12917120/",
+        "supports": "GARDEN method, nasopharyngeal carcinoma TLS experiment and original-figure license."
+      },
+      {
+        "paper_id": "stdcl",
+        "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202410081",
+        "supports": "Spatial-domain and gene-interpretation motivation; dual graph contrastive method."
+      },
+      {
+        "paper_id": "4d-atlas",
+        "url": "https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkag1039/8986575",
+        "supports": "Resource scope, discrete-stage comparisons, mouse-heart example and original-figure license."
+      }
+    ],
+    "publication_metadata_note": {
+      "paper_id": "stdcl",
+      "doi": "10.1002/advs.202410081",
+      "url": "https://doi.org/10.1002/advs.202410081",
+      "year_note": "First published online in 2024; issue citation Advanced Science 2025, 12, 2410081. Existing 2024 year can be retained if the site consistently uses first-online year."
+    },
+    "asset_notes": [
+      "GARDEN Figure 7 downloaded directly from the publisher full-size PNG; image content unchanged.",
+      "4D-atlas Figure 3 downloaded directly from the publisher CDN at the resolution supplied in the article. The full-size figure page remains linked for source consultation."
+    ]
+  },
+  {
+    "id": "epigenomics",
+    "kicker": "EPIGENOMIC REGULATION & 3D GENOMES",
+    "headline": "How chromatin organization shapes cell function",
+    "standfirst": "We study how accessible regulatory DNA and three-dimensional genome organization contribute to cell identity. Our computational methods recover information from sparse measurements and connect candidate regulatory elements with their genomic context.",
+    "question": "How do cells use the same genome to establish distinct regulatory programs?",
+    "motivation": [
+      "Cells can carry nearly identical genomes yet perform very different functions. Understanding those differences requires more than a catalogue of expressed genes: it requires identifying which regulatory elements are accessible and how distant genomic regions are brought into contact.",
+      "Single-cell accessibility and chromatin-contact assays offer complementary views of this organization. Their limited sampling makes interpretation difficult, however. We develop models that learn from sparse observations while retaining differences between cells, so that computational recovery supports biological investigation."
+    ],
+    "stories": [
+      {
+        "title": "Recovering accessible regulatory landscapes",
+        "paragraphs": [
+          "scAGDE models single-cell chromatin accessibility through a graph-based representation of cells and a decoder tailored to accessibility events. Its joint learning framework supports cell-state analysis, recovery of sparse accessibility profiles and selection of informative genomic peaks.",
+          "The biological objective is to identify regulatory features that help distinguish cell populations. In the published immune-cell analyses, scAGDE highlighted candidate enhancer-like regions around loci including CTLA4 and CD8A. Analyses of human brain data further examined regulatory diversity among cell populations."
+        ],
+        "paper_ids": [
+          "scagde"
+        ],
+        "figure": {
+          "alt": "Published scAGDE workflow showing accessibility modeling, cell-graph learning, clustering and downstream regulatory analyses.",
+          "caption": "scAGDE connects sparse chromatin-accessibility measurements with cell representations and regulatory analyses. Reproduced from Hao et al., Nature Communications (2025), Fig. 1.",
+          "paper_id": "scagde",
+          "figure_label": "Figure 1",
+          "source_url": "https://www.nature.com/articles/s41467-025-57027-x/figures/1",
+          "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-025-57027-x/MediaObjects/41467_2025_57027_Fig1_HTML.png",
+          "license": "CC BY-NC-ND 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "changes": "None. The complete original publisher image is displayed directly from the publisher CDN.",
+          "width": 1896,
+          "height": 2496,
+          "bytes": 684093,
+          "sha256": "f842bb4effc5edf7b8949874ff39807ad11cff3e764e7e467ee9b2f6a9bfc1f4",
+          "external_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-025-57027-x/MediaObjects/41467_2025_57027_Fig1_HTML.png"
+        }
+      },
+      {
+        "title": "Putting regulatory DNA in three-dimensional context",
+        "paragraphs": [
+          "DeepNanoHi-C addresses the complementary problem of recovering chromatin-contact patterns from single-cell nanopore long-read data. It combines global and local representations with expert models to impute sparse contact maps, supporting analyses of cell-specific domain boundaries and other aspects of genome architecture.",
+          "These perspectives meet when candidate regulatory elements are interpreted alongside genomic context. The scAGDE study, for example, examined accessibility peaks near immune genes together with reference chromatin-contact information. These analyses generate candidate regulatory connections for targeted experimental evaluation."
+        ],
+        "paper_ids": [
+          "scagde",
+          "deepnanohic"
+        ],
+        "figure": {
+          "path": "assets/figures/epigenomics/scagde-fig6.png",
+          "alt": "Published scAGDE analyses of selected accessibility peaks, immune-gene loci, candidate enhancers and reference Hi-C contacts.",
+          "caption": "Candidate regulatory elements and their genomic context in the scAGDE study, including immune-gene loci and reference chromatin contacts. Reproduced from Hao et al., Nature Communications (2025), Fig. 6.",
+          "paper_id": "scagde",
+          "figure_label": "Figure 6",
+          "source_url": "https://www.nature.com/articles/s41467-025-57027-x/figures/6",
+          "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-025-57027-x/MediaObjects/41467_2025_57027_Fig6_HTML.png",
+          "license": "CC BY-NC-ND 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "changes": "None. The complete publisher figure is reproduced without cropping, relabeling or image processing; only its display size may differ.",
+          "width": 2000,
+          "height": 2045,
+          "bytes": 457374,
+          "sha256": "d6732a0762cb9b4ab464912fb1b3550cb6f88f204282eeb4d35e92aed2146ce0"
+        }
+      }
+    ],
+    "outlook": {
+      "title": "Toward a mechanistic account of cell identity",
+      "paragraphs": [
+        "Our longer-term aim is to connect accessibility, spatial genome organization and gene expression in a coherent account of cell function. We seek interpretable predictions that can guide targeted experiments and help distinguish stable regulatory organization from changes associated with development or disease."
+      ]
+    },
+    "paper_ids": [
+      "scagde",
+      "deepnanohic"
+    ],
+    "sources": [
+      {
+        "paper_id": "scagde",
+        "url": "https://www.nature.com/articles/s41467-025-57027-x",
+        "doi": "10.1038/s41467-025-57027-x"
+      },
+      {
+        "paper_id": "deepnanohic",
+        "url": "https://academic.oup.com/nar/article/53/13/gkaf640/8196083",
+        "doi": "10.1093/nar/gkaf640"
+      }
+    ]
+  },
+  {
+    "id": "rna",
+    "kicker": "RNA REGULATION & MOLECULAR RECOGNITION",
+    "headline": "Understanding the RNA code behind cell function",
+    "standfirst": "We investigate how RNA sequence, structure and cellular context influence protein recognition and post-transcriptional regulation. Interpretable models help connect binding preferences with regulatory motifs and the potential effects of genetic variation.",
+    "question": "How do cells recognize regulatory information in RNA, and how does that recognition change?",
+    "motivation": [
+      "An RNA molecule carries regulatory information beyond its protein-coding sequence. Its local sequence, folding and cellular environment influence which proteins bind and how the transcript is processed, localized or regulated. A useful predictive model therefore needs to account for more than a fixed sequence motif.",
+      "Our work asks how computational representations can make these relationships interpretable. We focus on the connections between recognition signals, changes across cellular conditions and the consequences of altered RNA sequence."
+    ],
+    "stories": [
+      {
+        "title": "Learning recognition in cellular context",
+        "paragraphs": [
+          "HDRNet combines contextual RNA-sequence representations with RNA secondary-structure profiles to predict protein binding. Its architecture learns sequence and structure features at several scales, supporting analyses across the cellular conditions evaluated in the study.",
+          "The aim extends beyond prediction accuracy. Model interpretation highlights regions associated with binding, enabling comparison with known RNA signals. The published analyses examined context-dependent binding across tissues and disease conditions, including MBNL2-associated repeat regions and a G-rich DGCR8-binding example."
+        ],
+        "paper_ids": [
+          "hdrnet"
+        ],
+        "figure": {
+          "alt": "Published HDRNet architecture integrating contextual RNA-sequence features, RNA secondary structure and a protein-binding predictor.",
+          "caption": "HDRNet combines sequence context and RNA structure to study protein–RNA recognition. Reproduced from Zhu et al., Nature Communications (2023), Fig. 1.",
+          "paper_id": "hdrnet",
+          "figure_label": "Figure 1",
+          "source_url": "https://www.nature.com/articles/s41467-023-42547-1/figures/1",
+          "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-023-42547-1/MediaObjects/41467_2023_42547_Fig1_HTML.png",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "None. The complete original publisher image is displayed directly from the publisher CDN.",
+          "width": 2000,
+          "height": 1746,
+          "bytes": 591487,
+          "sha256": "72eadc5fc9100ee800e77c3d1fcb7c44d730c9b7c57a11596db2eaf896de4c75",
+          "external_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-023-42547-1/MediaObjects/41467_2023_42547_Fig1_HTML.png"
+        }
+      },
+      {
+        "title": "Connecting motifs, RNA fate and genetic variation",
+        "paragraphs": [
+          "BRIDGE extends this research toward joint sequence–structure motifs and variant-aware binding prediction. It combines complementary RNA features to analyze dynamic protein recognition, while in-silico perturbations estimate how sequence changes may disrupt binding. Attribution analyses make it possible to examine the sequence regions contributing to a prediction.",
+          "In parallel, 3UTRBERT learns representations from human messenger-RNA 3′ untranslated regions. The pretrained model is adapted to tasks involving RBP binding, RNA modification and subcellular localization. Together, these approaches connect local recognition signals with broader questions about RNA regulation and provide candidates for functional investigation."
+        ],
+        "paper_ids": [
+          "bridge",
+          "3utrbert"
+        ],
+        "figure": {
+          "alt": "Published BRIDGE analyses of model components, sequence attributions and prediction behavior across RNA-binding protein datasets.",
+          "caption": "BRIDGE attribution and module analyses examine how sequence information contributes to protein-binding predictions. Reproduced from Wang et al., Nature Communications (2026), Fig. 4.",
+          "paper_id": "bridge",
+          "figure_label": "Figure 4",
+          "source_url": "https://www.nature.com/articles/s41467-026-73086-0/figures/4",
+          "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-026-73086-0/MediaObjects/41467_2026_73086_Fig4_HTML.png",
+          "license": "CC BY-NC-ND 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "changes": "None. The complete original publisher image is displayed directly from the publisher CDN.",
+          "width": 1985,
+          "height": 2186,
+          "bytes": 1022310,
+          "sha256": "304b84e53fbcab8b2767341bf7e753e4b917d88d2429e04bac02275272cfe361",
+          "external_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-026-73086-0/MediaObjects/41467_2026_73086_Fig4_HTML.png"
+        }
+      }
+    ],
+    "outlook": {
+      "title": "From binding predictions to testable regulatory hypotheses",
+      "paragraphs": [
+        "Our longer-term aim is to explain how changes in RNA recognition contribute to changes in cell function. We seek models whose sequence-level predictions can guide experiments on regulatory motifs, transcript fate and genetic variants, with cellular context retained throughout the analysis."
+      ]
+    },
+    "paper_ids": [
+      "hdrnet",
+      "bridge",
+      "3utrbert"
+    ],
+    "sources": [
+      {
+        "paper_id": "hdrnet",
+        "url": "https://www.nature.com/articles/s41467-023-42547-1",
+        "doi": "10.1038/s41467-023-42547-1"
+      },
+      {
+        "paper_id": "bridge",
+        "url": "https://www.nature.com/articles/s41467-026-73086-0",
+        "doi": "10.1038/s41467-026-73086-0"
+      },
+      {
+        "paper_id": "3utrbert",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/advs.202407013",
+        "doi": "10.1002/advs.202407013"
+      }
+    ]
+  }
+]

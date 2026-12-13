@@ -9,9 +9,9 @@
     "url": "https://doi.org/10.1038/s44220-026-00632-6",
     "area": "ai",
     "method": "",
-    "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "featured": true,
+    "summary_en": "A review of multimodal deep learning for characterizing depression and anxiety, connecting diverse data sources with detection methods.",
+    "display_label": "Multimodal AI · Review"
   },
   {
     "id": "scmagca",
@@ -24,8 +24,7 @@
     "area": "single-cell",
     "method": "scMAGCA",
     "featured": true,
-    "summary_en": "Integrating transcriptomic, proteomic and epigenomic measurements to resolve cell states and interpret regulatory programs.",
-    "summary_zh": "整合转录组、蛋白组与表观组观测，辨析细胞状态并解释调控程序。"
+    "summary_en": "Integrating transcriptomic, proteomic and epigenomic measurements to resolve cell states and interpret regulatory programs."
   },
   {
     "id": "bridge",
@@ -38,8 +37,7 @@
     "area": "rna",
     "method": "BRIDGE",
     "featured": true,
-    "summary_en": "Connecting RNA sequence–structure recognition with cell-context-dependent protein binding and noncoding genetic variation.",
-    "summary_zh": "关联RNA序列与结构识别、细胞情境依赖的蛋白结合及非编码遗传变异。"
+    "summary_en": "Connecting RNA sequence–structure recognition with cell-context-dependent protein binding and noncoding genetic variation."
   },
   {
     "id": "omidos",
@@ -52,8 +50,7 @@
     "area": "single-cell",
     "method": "OmiDos",
     "featured": true,
-    "summary_en": "Separating shared and modality-specific signals to study regulatory heterogeneity in development and disease.",
-    "summary_zh": "分离多组学的共享信号与模态特异信号，研究发育与疾病中的调控异质性。"
+    "summary_en": "Separating shared and modality-specific signals to study regulatory heterogeneity in development and disease."
   },
   {
     "id": "garden",
@@ -66,8 +63,7 @@
     "area": "spatial",
     "method": "GARDEN",
     "featured": true,
-    "summary_en": "Identifying rare pathogenic cell populations and tissue regions from spatial omics measurements.",
-    "summary_zh": "从空间组学观测中识别稀有致病细胞群及相关组织区域。"
+    "summary_en": "Identifying rare pathogenic cell populations and tissue regions from spatial omics measurements."
   },
   {
     "id": "4d-atlas",
@@ -79,9 +75,8 @@
     "url": "https://doi.org/10.1093/nar/gkag1039",
     "area": "spatial",
     "method": "4D-atlas",
-    "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "featured": true,
+    "summary_en": "A multi-species resource for exploring spatial gene expression across development, regeneration and disease."
   },
   {
     "id": "pair",
@@ -94,8 +89,7 @@
     "area": "epigenomics",
     "method": "PAIR",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "scsuperannotator",
@@ -107,9 +101,8 @@
     "url": "https://doi.org/10.1093/nar/gkaf1470",
     "area": "single-cell",
     "method": "scSuperAnnotator",
-    "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "featured": true,
+    "summary_en": "An accessible platform for comparing cell-type annotation methods and exploring downstream single-cell biology."
   },
   {
     "id": "scagde",
@@ -122,8 +115,7 @@
     "area": "epigenomics",
     "method": "scAGDE",
     "featured": true,
-    "summary_en": "Learning from sparse single-cell chromatin accessibility data to characterize cell populations and candidate regulatory elements.",
-    "summary_zh": "从稀疏的单细胞染色质可及性数据中解析细胞群体与候选调控元件。"
+    "summary_en": "Learning from sparse single-cell chromatin accessibility data to characterize cell populations and candidate regulatory elements."
   },
   {
     "id": "deepnanohic",
@@ -136,8 +128,7 @@
     "area": "epigenomics",
     "method": "DeepNanoHi-C",
     "featured": true,
-    "summary_en": "Recovering chromatin contact patterns from single-cell nanopore data to investigate three-dimensional genome organization.",
-    "summary_zh": "从单细胞纳米孔数据中恢复染色质接触模式，研究三维基因组组织。"
+    "summary_en": "Recovering chromatin contact patterns from single-cell nanopore data to investigate three-dimensional genome organization."
   },
   {
     "id": "cross-modal-contrastive",
@@ -150,8 +141,7 @@
     "area": "single-cell",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "cite-seq-dynamic",
@@ -164,8 +154,7 @@
     "area": "single-cell",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "sccafe",
@@ -178,8 +167,7 @@
     "area": "epigenomics",
     "method": "scCAFE",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "dna-shape-motifs",
@@ -192,8 +180,7 @@
     "area": "epigenomics",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "distribution-agnostic-recovery",
@@ -206,8 +193,7 @@
     "area": "single-cell",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "3utrbert",
@@ -215,13 +201,12 @@
     "title": "Deciphering 3′-UTR-mediated gene regulation using interpretable deep representation learning",
     "authors": "Y. Yang, G. Li, K. Pan, W. Cao, Z. Zhang*, X. Li*",
     "venue": "Advanced Science",
-    "doi": "",
-    "url": "https://scholar.google.com/scholar?q=%22Deciphering%203%E2%80%B2-UTR-mediated%20gene%20regulation%20using%20interpretable%20deep%20representation%20learning%22",
+    "doi": "10.1002/advs.202407013",
+    "url": "https://doi.org/10.1002/advs.202407013",
     "area": "rna",
     "method": "3UTRBERT",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "stdcl",
@@ -229,13 +214,12 @@
     "title": "Accurate spatial heterogeneity dissection and gene regulation interpretation for spatial transcriptomics using dual graph contrastive learning",
     "authors": "Z. Yu, Y. Yang, X. Chen, K. Wong, Z. Zhang, Y. Zhao*, X. Li*",
     "venue": "Advanced Science",
-    "doi": "",
-    "url": "https://scholar.google.com/scholar?q=%22Accurate%20spatial%20heterogeneity%20dissection%20and%20gene%20regulation%20interpretation%20for%20spatial%20transcriptomics%20using%20dual%20graph%20contrastive%20learning%22",
+    "doi": "10.1002/advs.202410081",
+    "url": "https://doi.org/10.1002/advs.202410081",
     "area": "spatial",
     "method": "stDCL",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "spatial-graph-contrastive",
@@ -248,8 +232,7 @@
     "area": "spatial",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "enrichrbp",
@@ -262,8 +245,7 @@
     "area": "rna",
     "method": "EnrichRBP",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "predgcn",
@@ -276,8 +258,7 @@
     "area": "single-cell",
     "method": "PredGCN",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "hdrnet",
@@ -289,9 +270,8 @@
     "url": "https://doi.org/10.1038/s41467-023-42547-1",
     "area": "rna",
     "method": "HDRNet",
-    "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "featured": true,
+    "summary_en": "Modeling RNA–protein binding across cellular conditions through sequence, structure and interpretable deep learning."
   },
   {
     "id": "scmgca",
@@ -304,8 +284,7 @@
     "area": "single-cell",
     "method": "scMGCA",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "dynamic-ensemble-pruning",
@@ -318,8 +297,7 @@
     "area": "single-cell",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "scad",
@@ -332,8 +310,7 @@
     "area": "single-cell",
     "method": "SCAD",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "chromatin-loop-detection",
@@ -346,8 +323,7 @@
     "area": "epigenomics",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "scbgeda",
@@ -360,8 +336,7 @@
     "area": "single-cell",
     "method": "scBGEDA",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "cancer-stratification",
@@ -374,8 +349,7 @@
     "area": "ai",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "scdefr",
@@ -388,8 +362,7 @@
     "area": "single-cell",
     "method": "scDEFR",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "scwmc",
@@ -402,8 +375,7 @@
     "area": "single-cell",
     "method": "scWMC",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "gmhcc",
@@ -416,8 +388,7 @@
     "area": "ai",
     "method": "GMHCC",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "coadti",
@@ -430,8 +401,7 @@
     "area": "ai",
     "method": "CoaDTI",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "hcrnet",
@@ -444,8 +414,7 @@
     "area": "rna",
     "method": "HCRNet",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "protein-language",
@@ -458,8 +427,7 @@
     "area": "ai",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "enhancer-fusion",
@@ -472,8 +440,7 @@
     "area": "epigenomics",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "hyperspectral-denoising",
@@ -486,8 +453,7 @@
     "area": "ai",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "sctag",
@@ -500,8 +466,7 @@
     "area": "single-cell",
     "method": "scTAG",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "edcnn",
@@ -514,8 +479,7 @@
     "area": "rna",
     "method": "EDCNN",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "automated-single-cell-imputation",
@@ -528,8 +492,7 @@
     "area": "single-cell",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "ideepsubmito",
@@ -542,8 +505,7 @@
     "area": "ai",
     "method": "iDeepSubMito",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "compressed-sensing",
@@ -556,8 +518,7 @@
     "area": "single-cell",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "deep-embedded-clustering",
@@ -570,8 +531,7 @@
     "area": "single-cell",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "patient-stratification-ensemble",
@@ -584,8 +544,7 @@
     "area": "ai",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "haploinsufficient-genes",
@@ -598,8 +557,7 @@
     "area": "epigenomics",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "multiobjective-ensemble",
@@ -612,8 +570,7 @@
     "area": "single-cell",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "multiobjective-rna-binding",
@@ -626,8 +583,7 @@
     "area": "rna",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   },
   {
     "id": "evolutionary-patient-stratification",
@@ -640,7 +596,6 @@
     "area": "ai",
     "method": "",
     "featured": false,
-    "summary_en": "",
-    "summary_zh": ""
+    "summary_en": ""
   }
 ]
