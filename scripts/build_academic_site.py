@@ -112,8 +112,9 @@ def admissions():
 <p class="eyebrow">Graduate opportunities</p>
 <section class="phd-recruitment" id="phd-admissions" lang="zh-CN" aria-labelledby="phd-heading">
 <h3 id="phd-heading">博士招生｜2027 年 9 月入学</h3>
+<p class="phd-opening">吉林大学每年有 <strong>2 个博士招生名额</strong>。</p>
 <p class="phd-opening">东北师范大学现有 <strong>1 个博士招生名额</strong>。</p>
-<p>欢迎对计算生物学、生物信息学与人工智能交叉研究感兴趣的同学申请。请将个人简历与简要研究兴趣发送至 <a href="mailto:lixt314@nenu.edu.cn">lixt314@nenu.edu.cn</a>。</p>
+<p>欢迎对计算生物学、生物信息学与人工智能交叉研究感兴趣的同学申请。请将个人简历与简要研究兴趣发送至 <a href="mailto:lixt314@jlu.edu.cn">lixt314@jlu.edu.cn</a>、<a href="mailto:lixt314@nenu.edu.cn">lixt314@nenu.edu.cn</a>。</p>
 </section>
 <div class="masters-recruitment"><h3>Master’s opportunities</h3><p>Recommendation-track places remain available for September 2027 entry. Please email a CV and a brief description of your research interests to <a href="mailto:lixt314@jlu.edu.cn">lixt314@jlu.edu.cn</a> for the latest availability.</p></div>
 </aside>'''

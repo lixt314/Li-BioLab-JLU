@@ -88,7 +88,7 @@ To restore the previous website, revert the complete redesign commit, including 
 
 ## PhD recruitment
 
-The shared recruitment notice on the homepage and contact page remains in Chinese. It announces one PhD place at Northeast Normal University for September 2027 entry, with enquiries directed to lixt314@nenu.edu.cn. All other public page content and controls are in English.
+The shared recruitment notice on the homepage and contact page remains in Chinese. For September 2027 entry, it states that Jilin University has two PhD places each year and Northeast Normal University currently has one PhD place. Enquiries can be sent to lixt314@jlu.edu.cn or lixt314@nenu.edu.cn. All other public page content and controls are in English.
 
 ## Group profiles
 
