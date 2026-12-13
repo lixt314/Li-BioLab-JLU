@@ -13,6 +13,9 @@
 
 @media(max-width:640px){.hero h1{font-size:clamp(2rem,10vw,2.5rem)}.hero .actions .button{padding-inline:15px;font-size:.85rem}}
 
+/* Allow the longer brand description to wrap beside the mobile menu. */
+@media(max-width:640px){.brand{flex-shrink:1;min-width:0}.brand>span:last-child{min-width:0}.brand-mark,.nav-wrap{flex-shrink:0}}
+
 .phd-recruitment h3{font-family:var(--sans);font-size:1.25rem;line-height:1.6;font-weight:600}.phd-recruitment p{line-height:1.9}.phd-recruitment .phd-opening{font-size:1rem;color:var(--ink);margin-bottom:14px}.masters-recruitment{margin-top:24px;padding-top:20px;border-top:1px solid #d4e2db}.masters-recruitment h3{font-size:1.25rem;margin-bottom:10px}.admissions a{overflow-wrap:anywhere}
 
 /* Research narratives and people. */

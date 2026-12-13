@@ -14,7 +14,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_URL = 'https://lixt314.github.io/Li-BioLab-JLU/'
-ASSET_VERSION = '20261213-selected-news'
+ASSET_VERSION = '20261213-computational-biology'
 PAPERS = json.loads((ROOT / 'assets/data/publications.json').read_text(encoding='utf-8'))
 PAPER_MAP = {p['id']: p for p in PAPERS}
 RESEARCH = json.loads((ROOT / 'assets/data/research.json').read_text(encoding='utf-8'))
@@ -75,7 +75,7 @@ def layout(content, title_en, path='', current='', description=DESCRIPTION, pers
 <body>
 {t('Skip to content','a','class="skip-link" href="#main"')}
 <header class="site-header"><div class="container header-inner">
-  <a class="brand" href="{base}" aria-label="Li Lab home"><span class="brand-mark" aria-hidden="true">L</span><span><span class="brand-name">LI LAB</span>{t('Jilin University · AI & Cell Function','span','class="brand-desc"')}</span></a>
+  <a class="brand" href="{base}" aria-label="Li Lab home"><span class="brand-mark" aria-hidden="true">L</span><span><span class="brand-name">LI LAB</span>{t('Jilin University · Computational Biology & AI','span','class="brand-desc"')}</span></a>
   <div class="nav-wrap"><nav class="main-nav" id="main-nav" aria-label="Main navigation">{nav}</nav><button type="button" class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button></div>
 </div></header>
 <main id="main"{' class="home-main"' if not path else ''}>{content}</main>
@@ -156,7 +156,6 @@ def resources(base='./'):
 def home():
     return f'''
 <section class="hero"><div class="container hero-grid"><div class="hero-copy">{t('Xiangtao Li · Jilin University','p','class="eyebrow"')}<h1>{t('Decoding cell function')} <em>{t('with AI.')}</em></h1>{t('We study how molecular regulation shapes cell states and tissue function. Our group develops computational methods for single-cell and spatial omics, chromatin organization and RNA regulation.','p')}<div class="actions">{nav_link('#research','Research') .replace('<a ','<a class="button" ',1)}{nav_link('./publications_Xiangtao/','View publications').replace('<a ','<a class="button secondary" ',1)}</div></div><figure class="hero-figure"><img src="./assets/visuals/research-overview.svg" width="640" height="560" alt="Conceptual illustration connecting cell states, tissue organization, chromatin architecture and RNA recognition."></figure></div></section>
-<div class="identity-strip"><div class="container identity-inner"><div><div class="identity-name"><strong><a href="./cv/">Xiangtao Li</a></strong></div><div class="identity-affiliation"><strong>Jilin University</strong><span>School of Artificial Intelligence</span><span class="secondary-affiliation">Also affiliated with Northeast Normal University</span></div></div><div class="academic-links">{external(SCHOLAR,'Google Scholar')}{external(ORCID,'ORCID')}{external(GITHUB,'GitHub')}</div></div></div>
 <section class="section home-research" id="research"><div class="container"><div class="section-heading"><div>{t('Research program','p','class="eyebrow"')}{t('From molecular regulation to tissue function.','h2')}</div>{nav_link('./research/','Explore our research').replace('<a ','<a class="text-link" ',1)}</div>{direction_cards(compact=True)}</div></section>
 {recent_news()}
 <section class="section selected-section" id="publications"><div class="container"><div class="section-heading"><div>{t('Selected publications','p','class="eyebrow"')}{t('Recent & selected work','h2')}</div>{nav_link('./publications_Xiangtao/','All publications').replace('<a ','<a class="text-link" ',1)}</div>{selected_papers()}</div></section>
