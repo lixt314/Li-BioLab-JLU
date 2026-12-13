@@ -121,7 +121,7 @@
 .home-main>.section{padding:56px 0}
 .home-main .section-heading{margin-bottom:28px;gap:30px}
 .home-main .section-heading h2{font-size:clamp(1.9rem,2.8vw,2.5rem)}
-.home-news{border-bottom:1px solid var(--line)}
+.home-news{border-top:1px solid var(--line)}
 .news-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .news-item{display:grid;grid-template-columns:145px minmax(0,1fr);gap:30px;padding:24px 0;border-bottom:1px solid var(--line);scroll-margin-top:110px}
 .news-meta{font-size:.875rem;color:var(--muted);line-height:1.7;padding-top:3px}
@@ -131,11 +131,9 @@
 .news-copy h3{font-family:var(--serif);font-size:1.4rem;line-height:1.4;font-weight:400;margin-bottom:7px}
 .news-copy h3 a{color:var(--ink)}
 .news-copy>p{font-size:1rem;line-height:1.75;margin:0;color:var(--muted)}
-.news-copy .news-paper-title{font-style:italic;margin-top:15px;color:var(--text)}
-.news-copy .news-source{font-size:.875rem;margin-top:15px}
-.news-archive{max-width:1000px}
-.news-year+ .news-year{margin-top:48px}
-.news-year>h2{font-size:2rem;margin-bottom:24px}
+.news-more{margin-top:20px}
+.news-more summary{cursor:pointer;color:var(--teal);font-size:.875rem;font-weight:600;padding:10px 0}
+.news-more[open] summary{margin-bottom:10px}
 .home-news .news-item{padding:20px 0}
 .home-news .news-copy h3{font-size:1.25rem}
 .home-research .research-card{padding:25px 28px}

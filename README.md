@@ -12,7 +12,7 @@ Academic website for **Decoding Cell Function with AI**, led by Xiangtao Li at *
 - Epigenomic regulation & 3D genomes
 - RNA regulation & molecular recognition
 
-The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, a News archive, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. The compact homepage shows three recent news items, four research summaries, four representative papers and a short contact/admissions section; full biographies, resources and admissions details are available on their own pages. It uses static HTML, CSS and JavaScript with no JavaScript library dependencies or third-party font requests. A single compact Stats4U map in the homepage footer provides public visitor geography and recorded-visit statistics.
+The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, a homepage News section, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. The compact homepage shows four research summaries, four recent news items immediately above the selected papers, four representative papers and a short contact/admissions section; full biographies, resources and admissions details are available on their own pages. It uses static HTML, CSS and JavaScript with no JavaScript library dependencies or third-party font requests. A single compact Stats4U map in the homepage footer provides public visitor geography and recorded-visit statistics.
 
 ## Visitor statistics
 
@@ -31,7 +31,7 @@ The **Research code** cards link to the group's organization: https://github.com
 
 ## Update the content
 
-- **News:** edit `assets/data/news.json`. The homepage shows the three newest entries; `/news/` keeps the full archive, grouped by year. See the News section below for the entry format.
+- **News:** edit `assets/data/news.json`. News appears only on the homepage, immediately before Recent & selected work, with no top navigation link or standalone page. The four newest entries are visible; any earlier entries can be expanded inline. See the News section below for the entry format.
 - **Publications:** edit `assets/data/publications.json`. A paper has a stable `id`, year, title, authors, venue, DOI or discovery URL, research area, optional method name and optional English summary.
 - **Research stories and figure captions:** edit `assets/data/research.json`. Each direction contains the scientific question, two source-backed research stories, original figures and related publication IDs.
 - **Group and member profiles:** edit `assets/data/members.json`. Each member has a stable ID, name, research overview, publication IDs and optional photo. A profile is generated at `/group/<id>/`; the PI retains the existing `/cv/` URL. Do not infer current positions or degrees from paper authorship.
@@ -52,11 +52,11 @@ The script refreshes the production HTML files in the repository root and genera
 
 ## News
 
-Each entry in `assets/data/news.json` has a stable URL-safe `id`, a `date` in `YYYY-MM-DD` format, a short `category`, `title` and `message`. Publication announcements also have a `paper_id` from `publications.json`; the archive automatically includes the paper title and DOI link. For other updates, such as awards or talks, omit `paper_id` and optionally provide `source_url` and `source_label` for a supporting link. Write all public text in English.
+Each entry in `assets/data/news.json` has a stable URL-safe `id`, a `date` in `YYYY-MM-DD` format, a short `category`, `title` and `message`. Publication announcements also have a `paper_id` from `publications.json`; the news title links directly to the paper DOI. For other updates, such as awards or talks, omit `paper_id` and optionally provide `source_url` to link the news title to a supporting page. Write all public text in English.
 
 The first entries celebrate the first authors of the group's 2026 Nature Communications and PNAS papers: scMAGCA, BRIDGE, OmiDos and GARDEN. Each message names only the first-listed author, as requested by the site owner, and congratulates the team collectively. Dates use the publishers' first online publication dates, not acceptance dates, issue dates or later version-of-record dates. Supporting publisher URLs are retained in each entry. No unconfirmed award announcements are included.
 
-After adding or editing entries, run `python3 scripts/build_academic_site.py` and commit the source plus generated HTML. The date ordering and homepage selection are computed during the build. News is part of the existing static GitHub Pages site and requires no extra service or publishing workflow.
+After adding or editing entries, run `python3 scripts/build_academic_site.py` and commit the source plus generated HTML. The date ordering and the four visible items are computed during the build. Any earlier items remain on the homepage under an expandable Earlier news section. The former `/news/` URL redirects to `/#news` and is excluded from the sitemap. Software and data resources are available on `/Link/`; their former homepage section is not displayed. News is part of the existing static GitHub Pages site and requires no extra service or publishing workflow.
 
 ## Publication data
 
@@ -84,7 +84,7 @@ The redesign keeps these entry points:
 | URL path | Content |
 | --- | --- |
 | `/` | Homepage |
-| `/news/` | News archive |
+| `/news/` | Compatibility redirect to `/#news` |
 | `/research/` | Research directions |
 | `/research/single-cell/` | Single-cell multiomics story |
 | `/research/spatial/` | Spatial omics story |
