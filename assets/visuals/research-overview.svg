@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" role="img" aria-labelledby="research-title research-desc">
+  <title id="research-title">Four scales of biological organization</title>
+  <desc id="research-desc">Conceptual illustration, not experimental data: cell-state clusters, cells arranged within tissue, chromatin loops, and recognition of an RNA stem-loop by a protein. The diagrams are schematic and are not to scale.</desc>
+  <defs>
+    <radialGradient id="wash"><stop offset="0" stop-color="#eaf3f0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tissue-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3f8f6"/><stop offset="1" stop-color="#edf3f7"/></linearGradient>
+    <linearGradient id="protein-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf4f1"/><stop offset="1" stop-color="#d7e8e2"/></linearGradient>
+    <clipPath id="tissue-clip"><path d="M392 91 C407 64 447 58 475 71 C500 58 530 73 539 96 C570 108 583 137 571 164 C576 192 547 214 521 213 C501 229 468 221 453 208 C421 222 392 203 392 179 C368 163 370 135 384 122 C381 108 384 99 392 91Z"/></clipPath>
+    <g id="cell-teal"><circle r="9" fill="#e5efeb" stroke="#4c8b81" stroke-width="1.35"/><circle r="3.1" fill="#4c8b81" opacity=".8"/></g>
+    <g id="cell-blue"><circle r="9" fill="#eaf0f5" stroke="#819eaf" stroke-width="1.35"/><circle r="3.1" fill="#819eaf" opacity=".85"/></g>
+    <g id="cell-ochre"><circle r="9" fill="#f5eee6" stroke="#aa6c43" stroke-width="1.35"/><circle r="3.1" fill="#aa6c43" opacity=".8"/></g>
+    <g id="rna-base"><circle r="3.6" fill="#fff" stroke="#4c8b81" stroke-width="1.35"/></g>
+  </defs>
+  <rect width="640" height="560" fill="#fff"/>
+  <ellipse cx="315" cy="261" rx="263" ry="237" fill="url(#wash)" opacity=".75"/>
+  <g fill="none" stroke="#dce8e3" stroke-width="1.2" stroke-linecap="round">
+    <path d="M247 158 C292 164 278 221 305 244"/>
+    <path d="M392 177 C346 182 355 223 334 244"/>
+    <path d="M246 381 C287 379 284 315 306 294"/>
+    <path d="M391 389 C352 375 359 317 335 294"/>
+    <circle cx="320" cy="269" r="19"/>
+  </g>
+  <!-- Cell states: schematic clusters with local molecular relationships. -->
+  <g stroke="#c3d9d1" stroke-width="1.15" fill="none" stroke-linecap="round">
+    <path d="M88 96 L115 85 L140 102 L133 130 L106 140 L80 123Z M115 85 L106 140 M88 96 L133 130 M80 123 L140 102"/>
+    <path d="M168 92 L197 83 L217 103 L210 129 L182 137 L162 116Z M168 92 L210 129 M197 83 L182 137" stroke="#d0dce5"/>
+    <path d="M137 166 L165 155 L190 174 L182 201 L155 209 L132 189Z M165 155 L155 209 M137 166 L182 201" stroke="#e4d8ca"/>
+    <path d="M133 130 Q145 139 137 166 M182 137 L165 155 M140 102 L162 116" stroke="#b6c9c4" stroke-dasharray="3 5"/>
+  </g>
+  <g>
+    <use href="#cell-teal" x="88" y="96"/><use href="#cell-teal" x="115" y="85"/><use href="#cell-teal" x="140" y="102"/><use href="#cell-teal" x="133" y="130"/><use href="#cell-teal" x="106" y="140"/><use href="#cell-teal" x="80" y="123"/>
+    <use href="#cell-blue" x="168" y="92"/><use href="#cell-blue" x="197" y="83"/><use href="#cell-blue" x="217" y="103"/><use href="#cell-blue" x="210" y="129"/><use href="#cell-blue" x="182" y="137"/><use href="#cell-blue" x="162" y="116"/>
+    <use href="#cell-ochre" x="137" y="166"/><use href="#cell-ochre" x="165" y="155"/><use href="#cell-ochre" x="190" y="174"/><use href="#cell-ochre" x="182" y="201"/><use href="#cell-ochre" x="155" y="209"/><use href="#cell-ochre" x="132" y="189"/>
+    <circle cx="61" cy="164" r="3" fill="#4c8b81" opacity=".3"/><circle cx="231" cy="159" r="3" fill="#819eaf" opacity=".4"/>
+  </g>
+  <!-- Tissue organization: cellular mosaic inside an irregular tissue contour. -->
+  <g clip-path="url(#tissue-clip)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round">
+    <rect x="369" y="58" width="215" height="170" fill="url(#tissue-fill)"/>
+    <path d="M381 79 L410 71 L426 94 L410 115 L384 111Z" fill="#d1e4dc"/>
+    <path d="M410 71 L443 63 L456 88 L440 111 L426 94Z" fill="#b8d3c8"/>
+    <path d="M443 63 L476 66 L486 94 L463 113 L440 111 L456 88Z" fill="#dce9e3"/>
+    <path d="M476 66 L508 68 L518 95 L496 112 L486 94Z" fill="#d7e4ec"/>
+    <path d="M508 68 L539 78 L545 105 L521 122 L496 112 L518 95Z" fill="#b8cddc"/>
+    <path d="M539 78 L577 103 L575 135 L550 139 L521 122 L545 105Z" fill="#d7e4ec"/>
+    <path d="M374 113 L384 111 L410 115 L418 142 L395 159 L370 145Z" fill="#c3dcd0"/>
+    <path d="M410 115 L426 94 L440 111 L463 113 L458 140 L439 154 L418 142Z" fill="#d9e9e1"/>
+    <path d="M463 113 L486 94 L496 112 L521 122 L501 145 L478 148 L458 140Z" fill="#e4eceb"/>
+    <path d="M521 122 L550 139 L544 165 L519 172 L501 145Z" fill="#b6cfdd"/>
+    <path d="M550 139 L575 135 L585 164 L565 187 L544 165Z" fill="#d3e2eb"/>
+    <path d="M370 145 L395 159 L405 185 L390 207 L369 183Z" fill="#cfe1d7"/>
+    <path d="M395 159 L418 142 L439 154 L444 183 L425 203 L405 185Z" fill="#a9cbbb"/>
+    <path d="M439 154 L458 140 L478 148 L481 177 L464 196 L444 183Z" fill="#dcebe3"/>
+    <path d="M478 148 L501 145 L519 172 L503 193 L481 177Z" fill="#e8d6c2"/>
+    <path d="M519 172 L544 165 L565 187 L550 213 L522 215 L503 193Z" fill="#c9dce6"/>
+    <path d="M390 207 L405 185 L425 203 L442 226 L411 234Z" fill="#dcebe3"/>
+    <path d="M425 203 L444 183 L464 196 L473 225 L442 226Z" fill="#c9dfd4"/>
+    <path d="M464 196 L481 177 L503 193 L522 215 L500 236 L473 225Z" fill="#e7ece7"/>
+  </g>
+  <path d="M392 91 C407 64 447 58 475 71 C500 58 530 73 539 96 C570 108 583 137 571 164 C576 192 547 214 521 213 C501 229 468 221 453 208 C421 222 392 203 392 179 C368 163 370 135 384 122 C381 108 384 99 392 91Z" fill="none" stroke="#8daea1" stroke-width="1.4"/>
+  <g fill="#173f3b" opacity=".53">
+    <ellipse cx="404" cy="94" rx="4.2" ry="3.2" transform="rotate(-25 404 94)"/><ellipse cx="435" cy="86" rx="3.4" ry="4.2" transform="rotate(-25 435 86)"/>
+    <ellipse cx="462" cy="89" rx="4.5" ry="3.2"/><ellipse cx="497" cy="87" rx="3.4" ry="4.2" transform="rotate(20 497 87)"/>
+    <ellipse cx="526" cy="97" rx="4" ry="3.2"/><ellipse cx="555" cy="121" rx="4.2" ry="3" transform="rotate(30 555 121)"/>
+    <ellipse cx="397" cy="134" rx="4.1" ry="3.1"/><ellipse cx="435" cy="131" rx="3.5" ry="4.2"/>
+    <ellipse cx="484" cy="127" rx="4.4" ry="3.2" transform="rotate(-20 484 127)"/><ellipse cx="526" cy="147" rx="3.3" ry="4.2"/>
+    <ellipse cx="562" cy="161" rx="3.7" ry="3.2"/><ellipse cx="420" cy="174" rx="4.3" ry="3.1" transform="rotate(20 420 174)"/>
+    <ellipse cx="460" cy="170" rx="3.4" ry="4.3"/><ellipse cx="495" cy="168" rx="4" ry="3" fill="#8b5835"/>
+    <ellipse cx="536" cy="193" rx="4.3" ry="3.3"/><ellipse cx="450" cy="210" rx="3.8" ry="3.1"/><ellipse cx="493" cy="211" rx="4.1" ry="3.1"/>
+  </g>
+  <!-- Chromatin architecture: a continuous polymer with loops and contacts. -->
+  <path d="M60 429 C77 447 94 432 102 414 C114 388 112 350 140 345 C170 340 179 374 165 399 C149 430 125 435 111 419 C100 406 101 390 117 380 C142 365 167 379 180 406 C192 433 210 442 225 426 C237 413 230 388 214 384 C196 379 184 401 191 416 C200 435 221 438 250 416" fill="none" stroke="#4c8b81" stroke-width="3.3" stroke-linecap="round"/>
+  <path d="M60 429 C77 447 94 432 102 414 C114 388 112 350 140 345 C170 340 179 374 165 399 C149 430 125 435 111 419 C100 406 101 390 117 380 C142 365 167 379 180 406 C192 433 210 442 225 426 C237 413 230 388 214 384 C196 379 184 401 191 416 C200 435 221 438 250 416" fill="none" stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".45"/>
+  <g fill="#f3f8f5" stroke="#173f3b" stroke-width="1.3">
+    <circle cx="102" cy="414" r="5"/><circle cx="111" cy="419" r="5"/>
+    <circle cx="180" cy="406" r="5"/><circle cx="191" cy="416" r="5"/>
+  </g>
+  <path d="M102 414 L111 419 M180 406 L191 416" stroke="#aa6c43" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M74 456 Q159 477 239 454" fill="none" stroke="#d5e2dc" stroke-width="1.15"/>
+  <circle cx="140" cy="345" r="2.8" fill="#819eaf"/><circle cx="215" cy="384" r="2.8" fill="#819eaf"/>
+  <!-- RNA recognition: a protein contacts an unpaired loop above an RNA stem. -->
+  <path d="M469 342 C456 327 466 309 485 311 C498 293 519 297 529 314 C553 311 566 331 554 349 C563 368 547 389 526 384 C507 397 489 385 489 369 C478 367 469 358 469 342Z" fill="url(#protein-fill)" stroke="#4c8b81" stroke-width="1.5"/>
+  <path d="M484 327 C498 315 513 321 516 334 M531 338 C542 348 536 364 524 367" fill="none" stroke="#9abcae" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M389 452 C399 460 417 453 426 442 L436 430 L436 389 C436 374 427 369 427 355 C427 337 444 328 460 334 C478 340 477 361 464 370 C456 376 453 380 453 392 L453 430 L467 444 C475 453 491 454 500 445" fill="none" stroke="#173f3b" stroke-width="2.4" stroke-linecap="round"/>
+  <g stroke="#819eaf" stroke-width="1.6" stroke-linecap="round">
+    <path d="M437 392 H452 M437 404 H452 M437 416 H452 M437 428 H452"/>
+  </g>
+  <g><use href="#rna-base" x="390" y="452"/><use href="#rna-base" x="405" y="455"/><use href="#rna-base" x="420" y="448"/><use href="#rna-base" x="436" y="428"/><use href="#rna-base" x="436" y="416"/><use href="#rna-base" x="436" y="404"/><use href="#rna-base" x="436" y="392"/><use href="#rna-base" x="432" y="375"/><use href="#rna-base" x="427" y="358"/><use href="#rna-base" x="433" y="341"/><use href="#rna-base" x="448" y="332"/><use href="#rna-base" x="464" y="337"/><use href="#rna-base" x="473" y="351"/><use href="#rna-base" x="467" y="368"/><use href="#rna-base" x="453" y="392"/><use href="#rna-base" x="453" y="404"/><use href="#rna-base" x="453" y="416"/><use href="#rna-base" x="453" y="428"/><use href="#rna-base" x="468" y="445"/><use href="#rna-base" x="483" y="451"/><use href="#rna-base" x="499" y="446"/></g>
+  <g fill="#aa6c43"><circle cx="464" cy="337" r="3.5"/><circle cx="473" cy="351" r="3.5"/><circle cx="467" cy="368" r="3.5"/></g>
+  <g stroke="#aa6c43" stroke-width="1.1" stroke-dasharray="2 3" fill="none"><path d="M468 336 L481 331 M477 351 L489 347 M471 368 L485 364"/></g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#173f3b" text-anchor="middle">
+    <text x="155" y="252">Cell states</text>
+    <text x="475" y="252">Tissue organization</text>
+    <text x="155" y="502">Chromatin architecture</text>
+    <text x="475" y="502">RNA recognition</text>
+  </g>
+  <text x="320" y="544" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#60766e">Conceptual illustration · not experimental data</text>
+</svg>

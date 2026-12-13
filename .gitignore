@@ -1,2 +1,8 @@
 _site/
 
+# Local preview and generated delivery bundles
+dist/
+.openai/
+__pycache__/
+*.pyc
+
