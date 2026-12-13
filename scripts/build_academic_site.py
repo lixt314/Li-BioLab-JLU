@@ -7,17 +7,19 @@ The dist/ copy is for local preview and a clean downloadable deployment bundle.
 """
 from pathlib import Path
 from html import escape
+from datetime import date
 import json
 import shutil
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_URL = 'https://lixt314.github.io/Li-BioLab-JLU/'
-ASSET_VERSION = '20261213-compact-map'
+ASSET_VERSION = '20261213-news'
 PAPERS = json.loads((ROOT / 'assets/data/publications.json').read_text(encoding='utf-8'))
 PAPER_MAP = {p['id']: p for p in PAPERS}
 RESEARCH = json.loads((ROOT / 'assets/data/research.json').read_text(encoding='utf-8'))
 MEMBERS = json.loads((ROOT / 'assets/data/members.json').read_text(encoding='utf-8'))
+NEWS = json.loads((ROOT / 'assets/data/news.json').read_text(encoding='utf-8'))
 SCHOLAR = 'https://scholar.google.com/citations?hl=en&user=Il0-1BUAAAAJ&view_op=list_works&sortby=pubdate'
 ORCID = 'https://orcid.org/0000-0002-8716-9823'
 GITHUB = 'https://github.com/lixt314'
@@ -47,7 +49,7 @@ def layout(content, title_en, path='', current='', description=DESCRIPTION, pers
     base = '../' * depth or './'
     canonical = PUBLIC_URL + path
     full_en = title_en + ' | Xiangtao Li · Li Lab' if title_en else 'Li Lab · Jilin University | Decoding Cell Function with AI'
-    nav = ''.join([nav_link(base+'research/', 'Research', current=='research'),nav_link(base+'publications_Xiangtao/', 'Publications', current=='publications'),nav_link(base+'group/', 'Group', current=='group'),nav_link(base+'cv/', 'About', current=='about'),nav_link(base+'contact/', 'Contact', current=='contact')])
+    nav = ''.join([nav_link(base+'news/', 'News', current=='news'),nav_link(base+'research/', 'Research', current=='research'),nav_link(base+'publications_Xiangtao/', 'Publications', current=='publications'),nav_link(base+'group/', 'Group', current=='group'),nav_link(base+'cv/', 'About', current=='about'),nav_link(base+'contact/', 'Contact', current=='contact')])
     schema = json.dumps({'@context':'https://schema.org','@type':'Person','name':'Xiangtao Li','url':PUBLIC_URL,'jobTitle':'Professor','email':'lixt314@jlu.edu.cn','affiliation':[{'@type':'CollegeOrUniversity','name':'Jilin University'},{'@type':'CollegeOrUniversity','name':'Northeast Normal University'}],'sameAs':[SCHOLAR,ORCID,GITHUB]},ensure_ascii=False)
     if person:
         schema = json.dumps({'@context':'https://schema.org','@type':'Person','name':person['name'],'url':canonical,'description':person['focus']},ensure_ascii=False)
@@ -76,7 +78,7 @@ def layout(content, title_en, path='', current='', description=DESCRIPTION, pers
   <a class="brand" href="{base}" aria-label="Li Lab home"><span class="brand-mark" aria-hidden="true">L</span><span><span class="brand-name">LI LAB</span>{t('Jilin University · AI & Cell Function','span','class="brand-desc"')}</span></a>
   <div class="nav-wrap"><nav class="main-nav" id="main-nav" aria-label="Main navigation">{nav}</nav><button type="button" class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button></div>
 </div></header>
-<main id="main">{content}</main>
+<main id="main"{' class="home-main"' if not path else ''}>{content}</main>
 <footer class="site-footer"><div class="container footer-inner{' home-footer' if not path else ''}"><div>© 2026 Xiangtao Li · Jilin University<br>{t('Decoding Cell Function with AI')}</div><nav class="footer-links" aria-label="Footer">{nav_link(base+'Professional/','Academic service')}{nav_link(base+'Link/','Resources')}{external(GITHUB,'GitHub')}</nav>{visitor_statistics() if not path else ''}</div></footer>
 </body></html>'''
 
@@ -93,7 +95,7 @@ DIRECTIONS = [
  {'id':'rna','en':'RNA regulation & molecular recognition','question_en':'How do RNA sequence and structure guide protein recognition?','en_text':'We investigate RNA–protein interactions and post-transcriptional regulation. Interpretable sequence models connect recognition motifs, cellular context and the potential functional effects of genetic variation.','methods':['BRIDGE','HDRNet','3UTRBERT']},
 ]
 
-def direction_cards(base='./'):
+def direction_cards(base='./', compact=False):
     cards=[]
     for d in DIRECTIONS:
         methods=[]
@@ -102,20 +104,52 @@ def direction_cards(base='./'):
             url = base+'publications_Xiangtao/#'+paper['id'] if paper else base+'publications_Xiangtao/?area='+d['id']
             methods.append(f'<a href="{url}">{escape(method)}</a>')
         direction_url = base+'research/'+d['id']+'/'
-        cards.append(f'''<article class="research-card" id="{d['id']}"><div class="research-top"><svg class="research-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">{ICONS[d['id']]}</svg><h3><a href="{direction_url}">{escape(d['en'])}</a></h3></div>{t(d['question_en'],'p','class="research-question"')}{t(d['en_text'],'p')}<div class="research-methods">{''.join(methods)}</div><a class="direction-link" href="{direction_url}" aria-label="Explore {escape(d['en'],quote=True)}">Explore this direction <span aria-hidden="true">↗</span></a></article>''')
+        detail = '' if compact else t(d['en_text'],'p')+'<div class="research-methods">'+''.join(methods)+'</div>'
+        cards.append(f'''<article class="research-card" id="{d['id']}"><div class="research-top"><svg class="research-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">{ICONS[d['id']]}</svg><h3><a href="{direction_url}">{escape(d['en'])}</a></h3></div>{t(d['question_en'],'p','class="research-question"')}{detail}<a class="direction-link" href="{direction_url}" aria-label="Explore {escape(d['en'],quote=True)}">Explore this direction</a></article>''')
     return '<div class="research-grid">'+''.join(cards)+'</div>'
 
-def selected_papers():
+def selected_papers(paper_ids=None, summaries=True):
     rows=[]
-    chosen=['mental-health-review','omidos','scmagca','bridge','garden','scagde','hdrnet','scmgca','4d-atlas','scsuperannotator','deepnanohic']
+    chosen=paper_ids if paper_ids is not None else ['mental-health-review','omidos','scmagca','bridge','garden','scagde','hdrnet','scmgca','4d-atlas','scsuperannotator','deepnanohic']
     venues={'Nature Mental Health','PNAS','Nature Communications','Nucleic Acids Research'}
     featured=[PAPER_MAP[x] for x in chosen if x in PAPER_MAP and PAPER_MAP[x]['venue'] in venues]
     for p in PAPERS:
         if p['featured'] and p['venue'] in venues and p not in featured and len(featured)<len(chosen): featured.append(p)
     for p in featured:
         label = p['method'] or p.get('display_label','Research')
-        rows.append(f'''<article class="selected-paper"><div class="paper-meta"><strong>{escape(label)}</strong><span class="venue">{escape(p['venue'])} · {p['year']}</span></div><div class="paper-main"><h3>{external(p['url'],p['title'])}</h3>{t(p['summary_en'],'p')}</div><div class="paper-action">{external(p['url'],'Paper','text-link')}</div></article>''')
+        summary = t(p['summary_en'],'p') if summaries else ''
+        rows.append(f'''<article class="selected-paper"><div class="paper-meta"><strong>{escape(label)}</strong><span class="venue">{escape(p['venue'])} · {p['year']}</span></div><div class="paper-main"><h3>{external(p['url'],p['title'])}</h3>{summary}</div><div class="paper-action">{external(p['url'],'Paper','text-link')}</div></article>''')
     return '<div class="selected-list">'+''.join(rows)+'</div>'
+
+def news_items(items, compact=False):
+    rows=[]
+    for item in items:
+        published=date.fromisoformat(item['date'])
+        date_label=f'{published.day} {published.strftime("%b")} {published.year}'
+        title=escape(item['title'])
+        if compact:
+            title=f'<a href="./news/#{escape(item["id"],quote=True)}">{title}</a>'
+        detail=''
+        if not compact:
+            paper=PAPER_MAP.get(item.get('paper_id'))
+            if paper:
+                detail=f'<p class="news-paper-title">{escape(paper["title"])}</p><p class="news-source">{external(paper["url"],"Read paper","text-link")}</p>'
+            elif item.get('source_url'):
+                detail=f'<p class="news-source">{external(item["source_url"],item.get("source_label","Read more"),"text-link")}</p>'
+        rows.append(f'<li class="news-item" id="{escape(item["id"],quote=True)}"><div class="news-meta"><time datetime="{item["date"]}">{date_label}</time><span>{escape(item["category"])}</span></div><div class="news-copy"><h3>{title}</h3><p>{escape(item["message"])}</p>{detail}</div></li>')
+    return '<ol class="news-list">'+''.join(rows)+'</ol>'
+
+def recent_news():
+    items=sorted(NEWS,key=lambda item:item['date'],reverse=True)[:3]
+    return '<section class="section home-news" id="news" aria-labelledby="news-heading"><div class="container"><div class="section-heading"><h2 id="news-heading">News</h2><a class="text-link" href="./news/">All news</a></div>'+news_items(items,compact=True)+'</div></section>'
+
+def news_page():
+    sections=[]
+    years=sorted({item['date'][:4] for item in NEWS},reverse=True)
+    for year in years:
+        items=sorted((item for item in NEWS if item['date'].startswith(year)),key=lambda item:item['date'],reverse=True)
+        sections.append(f'<section class="news-year" aria-labelledby="news-year-{year}"><h2 id="news-year-{year}">{year}</h2>'+news_items(items)+'</section>')
+    return page_hero('From the lab','News','Publications, awards and news from the group.')+'<div class="page-content"><div class="container news-archive">'+''.join(sections)+'</div></div>'
 
 def admissions():
     return '''<aside class="admissions">
@@ -136,11 +170,10 @@ def home():
     return f'''
 <section class="hero"><div class="container hero-grid"><div class="hero-copy">{t('Xiangtao Li · Jilin University','p','class="eyebrow"')}<h1>{t('Decoding cell function')} <em>{t('with AI.')}</em></h1>{t('We study how molecular regulation shapes cell states and tissue function. Our group develops computational methods for single-cell and spatial omics, chromatin organization and RNA regulation.','p')}<div class="actions">{nav_link('#research','Research') .replace('<a ','<a class="button" ',1)}{nav_link('./publications_Xiangtao/','View publications').replace('<a ','<a class="button secondary" ',1)}</div></div><figure class="hero-figure"><img src="./assets/visuals/research-overview.svg" width="640" height="560" alt="Conceptual illustration connecting cell states, tissue organization, chromatin architecture and RNA recognition."></figure></div></section>
 <div class="identity-strip"><div class="container identity-inner"><div><div class="identity-name"><strong><a href="./cv/">Xiangtao Li</a></strong></div><div class="identity-affiliation"><strong>Jilin University</strong><span>School of Artificial Intelligence</span><span class="secondary-affiliation">Also affiliated with Northeast Normal University</span></div></div><div class="academic-links">{external(SCHOLAR,'Google Scholar')}{external(ORCID,'ORCID')}{external(GITHUB,'GitHub')}</div></div></div>
-<section class="section" id="research"><div class="container"><div class="section-heading"><div>{t('Research program','p','class="eyebrow"')}{t('From molecular regulation to tissue function.','h2')}</div>{t('Our work spans four areas. Each page describes the research questions and related publications.','p','class="section-intro"')}</div>{direction_cards()}</div></section>
-<section class="section selected-section" id="publications"><div class="container"><div class="section-heading"><div>{t('Selected publications','p','class="eyebrow"')}{t('Recent & selected work','h2')}</div>{nav_link('./publications_Xiangtao/','Browse publications').replace('<a ','<a class="text-link" ',1)}</div>{selected_papers()}</div></section>
-<section class="section" id="resources"><div class="container"><div class="section-heading"><div>{t('Tools & resources','p','class="eyebrow"')}{t('Software & data','h2')}</div></div>{resources()}</div></section>
-<section class="section about-section" id="about"><div class="container about-grid"><div>{t('Principal investigator','p','class="eyebrow"')}<h2><a href="./cv/">Xiangtao Li</a></h2>{t('Professor · Computational Biology & Artificial Intelligence','p','class="about-role"')}{t('I am a professor in the School of Artificial Intelligence at Jilin University. My group develops AI methods to decode cell function, connecting molecular regulation, cellular heterogeneity and tissue organization through interpretable analysis of single-cell and spatial omics.','p','class="about-bio"')}{nav_link('./cv/','Biography & academic background').replace('<a ','<a class="text-link" ',1)}</div><div><div class="affiliations"><div class="affiliation primary-affiliation">{t('Professor · Principal Investigator','p','class="role"')}{t('Jilin University','h3')}{t('School of Artificial Intelligence','p')}</div><div class="affiliation">{t('Dean','p','class="role"')}{t('Northeast Normal University','h3')}{t('School of Information Science and Technology','p')}</div><div class="affiliation">{t('Editorial service','p','class="role"')}<ul class="editorial"><li>Genome Biology</li><li>Communications Biology</li><li>BMC Biology</li></ul></div></div></div></div></section>
-<section class="section" id="contact"><div class="container contact-grid"><div>{t('Contact & opportunities','p','class="eyebrow"')}{t('Contact the lab','h2')}<a class="email-link" href="mailto:lixt314@jlu.edu.cn">lixt314@jlu.edu.cn</a>{t('For research enquiries and student applications, please contact Xiangtao Li.','p','class="contact-copy"')}{nav_link('./contact/','Contact information').replace('<a ','<a class="text-link" ',1)}</div>{admissions()}</div></section>'''
+{recent_news()}
+<section class="section home-research" id="research"><div class="container"><div class="section-heading"><div>{t('Research program','p','class="eyebrow"')}{t('From molecular regulation to tissue function.','h2')}</div>{nav_link('./research/','Explore our research').replace('<a ','<a class="text-link" ',1)}</div>{direction_cards(compact=True)}</div></section>
+<section class="section selected-section" id="publications"><div class="container"><div class="section-heading"><div>{t('Selected publications','p','class="eyebrow"')}{t('Recent & selected work','h2')}</div>{nav_link('./publications_Xiangtao/','All publications').replace('<a ','<a class="text-link" ',1)}</div>{selected_papers(['mental-health-review','omidos','scmagca','4d-atlas'],summaries=False)}</div></section>
+<section class="section home-contact" id="contact"><div class="container home-contact-grid"><div><h2>Contact & opportunities</h2><a class="email-link" href="mailto:lixt314@jlu.edu.cn">lixt314@jlu.edu.cn</a><p class="home-quick-links"><a href="./group/">Meet the group</a><a href="./cv/">About Xiangtao Li</a><a href="./Link/">Software & data</a></p></div><aside class="home-admissions" lang="zh-CN" aria-labelledby="home-phd-heading"><h3 id="home-phd-heading">博士招生｜2027 年 9 月入学</h3><p>吉林大学每年有 <strong>2 个博士招生名额</strong>；东北师范大学现有 <strong>1 个博士招生名额</strong>。</p><a class="text-link" href="./contact/#phd-admissions">招生与联系方式</a></aside></div></section>'''
 
 def page_hero(eyebrow_en,title_en,intro_en,actions=''):
     return f'<section class="page-hero"><div class="container">{t(eyebrow_en,"p","class=\"eyebrow\"")}{t(title_en,"h1")}{t(intro_en,"p","class=\"lede\"")}{actions}</div></section>'
@@ -247,6 +280,7 @@ def redirect(target,title):
 def main():
     pages={
         'index.html':layout(home(),''),
+        'news/index.html':layout(news_page(),'News','news/','news','Publications, awards and news from Xiangtao Li’s group at Jilin University.'),
         'publications_Xiangtao/index.html':layout(publications_page(),'Publications','publications_Xiangtao/','publications'),
         'cv/index.html':layout(biography_page(),'Biography','cv/','about'),
         'Professional/index.html':layout(service_page(),'Academic service','Professional/'),
@@ -274,7 +308,7 @@ def main():
     (ROOT/'.nojekyll').touch()
     favicon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#183a38"/><path d="M20 14h7v34h21v6H20Z" fill="#f0f6f4"/></svg>'
     (ROOT/'assets/visuals/favicon.svg').write_text(favicon)
-    sitemap_paths=['','research/','publications_Xiangtao/','cv/','Professional/','contact/','Link/','group/']+['research/'+item['id']+'/' for item in RESEARCH]+['group/'+member['id']+'/' for member in MEMBERS if not member.get('principal_investigator')]
+    sitemap_paths=['','news/','research/','publications_Xiangtao/','cv/','Professional/','contact/','Link/','group/']+['research/'+item['id']+'/' for item in RESEARCH]+['group/'+member['id']+'/' for member in MEMBERS if not member.get('principal_investigator')]
     sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+PUBLIC_URL+path+'</loc></url>' for path in sitemap_paths)+'</urlset>'
     (ROOT/'sitemap.xml').write_text(sitemap)
     dist=ROOT/'dist'
@@ -282,7 +316,7 @@ def main():
     dist.mkdir()
     for name in list(pages)+['.nojekyll','sitemap.xml']:
         target=dist/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,target)
-    asset_files=['assets/css/academic.css','assets/js/academic.js','assets/data/publications.json','assets/data/research.json','assets/data/members.json','assets/visuals/research-overview.svg','assets/visuals/favicon.svg','Xiangtao.png']
+    asset_files=['assets/css/academic.css','assets/js/academic.js','assets/data/publications.json','assets/data/research.json','assets/data/members.json','assets/data/news.json','assets/visuals/research-overview.svg','assets/visuals/favicon.svg','Xiangtao.png']
     asset_files += [str(path.relative_to(ROOT)) for path in sorted((ROOT/'assets/figures').rglob('*')) if path.is_file()]
     for name in asset_files:
         target=dist/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,target)

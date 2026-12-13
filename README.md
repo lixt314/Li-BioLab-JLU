@@ -12,7 +12,7 @@ Academic website for **Decoding Cell Function with AI**, led by Xiangtao Li at *
 - Epigenomic regulation & 3D genomes
 - RNA regulation & molecular recognition
 
-The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, eleven representative publications, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. It uses static HTML, CSS and JavaScript with no JavaScript library dependencies or third-party font requests. A single compact Stats4U map in the homepage footer provides public visitor geography and recorded-visit statistics.
+The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, a News archive, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. The compact homepage shows three recent news items, four research summaries, four representative papers and a short contact/admissions section; full biographies, resources and admissions details are available on their own pages. It uses static HTML, CSS and JavaScript with no JavaScript library dependencies or third-party font requests. A single compact Stats4U map in the homepage footer provides public visitor geography and recorded-visit statistics.
 
 ## Visitor statistics
 
@@ -31,11 +31,12 @@ The **Research code** cards link to the group's organization: https://github.com
 
 ## Update the content
 
+- **News:** edit `assets/data/news.json`. The homepage shows the three newest entries; `/news/` keeps the full archive, grouped by year. See the News section below for the entry format.
 - **Publications:** edit `assets/data/publications.json`. A paper has a stable `id`, year, title, authors, venue, DOI or discovery URL, research area, optional method name and optional English summary.
 - **Research stories and figure captions:** edit `assets/data/research.json`. Each direction contains the scientific question, two source-backed research stories, original figures and related publication IDs.
 - **Group and member profiles:** edit `assets/data/members.json`. Each member has a stable ID, name, research overview, publication IDs and optional photo. A profile is generated at `/group/<id>/`; the PI retains the existing `/cv/` URL. Do not infer current positions or degrees from paper authorship.
 - **Homepage, biography, recruitment and contact text:** edit `scripts/build_academic_site.py`.
-- **Selected publications:** use the eleven chosen IDs in `selected_papers()` and keep their `featured` flags and English summaries in the bibliography in sync. The homepage selection is limited to Nature Mental Health, PNAS, Nature Communications and Nucleic Acids Research, displayed in that order.
+- **Selected publications:** the compact homepage calls `selected_papers()` with four IDs: `mental-health-review`, `omidos`, `scmagca` and `4d-atlas`, one each from Nature Mental Health, PNAS, Nature Communications and Nucleic Acids Research. The original eleven featured bibliography records, including all six Nature Communications papers, remain in `publications.json` and on the full Publications page.
 - **Paper figures:** original assets and license notes are in `assets/figures/`. Source URLs, attribution, license and modification status are retained in `research.json` and displayed beside each figure.
 - **Appearance:** edit `assets/css/academic.css`.
 - **Navigation and publication filters:** edit `assets/js/academic.js`.
@@ -48,6 +49,14 @@ python3 scripts/build_academic_site.py
 ```
 
 The script refreshes the production HTML files in the repository root and generates an ignored `dist/` directory containing only the deployable website. Python 3.10 or later is sufficient; no additional packages are required. Commit the updated source and generated production HTML together.
+
+## News
+
+Each entry in `assets/data/news.json` has a stable URL-safe `id`, a `date` in `YYYY-MM-DD` format, a short `category`, `title` and `message`. Publication announcements also have a `paper_id` from `publications.json`; the archive automatically includes the paper title and DOI link. For other updates, such as awards or talks, omit `paper_id` and optionally provide `source_url` and `source_label` for a supporting link. Write all public text in English.
+
+The first entries celebrate the first authors of the group's 2026 Nature Communications and PNAS papers: scMAGCA, BRIDGE, OmiDos and GARDEN. Each message names only the first-listed author, as requested by the site owner, and congratulates the team collectively. Dates use the publishers' first online publication dates, not acceptance dates, issue dates or later version-of-record dates. Supporting publisher URLs are retained in each entry. No unconfirmed award announcements are included.
+
+After adding or editing entries, run `python3 scripts/build_academic_site.py` and commit the source plus generated HTML. The date ordering and homepage selection are computed during the build. News is part of the existing static GitHub Pages site and requires no extra service or publishing workflow.
 
 ## Publication data
 
@@ -75,6 +84,7 @@ The redesign keeps these entry points:
 | URL path | Content |
 | --- | --- |
 | `/` | Homepage |
+| `/news/` | News archive |
 | `/research/` | Research directions |
 | `/research/single-cell/` | Single-cell multiomics story |
 | `/research/spatial/` | Spatial omics story |
@@ -97,7 +107,7 @@ Original Jekyll template sources remain in the repository for reference and roll
 
 ## Validation and rollback
 
-The site is checked in a browser for desktop and 390 px mobile layouts, mobile navigation, keyword search and research-area/year filters. Research and member links are checked at both directory depths. The latest content update has 20 HTML pages, 8 original paper figures, 11 homepage selections and 46 bibliography records. Static validation checks the production pages, internal links, anchors, unique IDs and required image/input labels.
+The site is checked in a browser for desktop and mobile layouts, mobile navigation, keyword search and research-area/year filters. Research and member links are checked at both directory depths. The latest content update has 21 HTML pages, 8 original paper figures, 4 homepage paper selections, 4 news entries and 46 bibliography records. Static validation checks the production pages, internal links, anchors, unique IDs and required image/input labels.
 
 To restore the previous website, revert the complete redesign commit, including `.nojekyll` and the new static entry points, and let GitHub Pages deploy the resulting commit. Do not remove `.nojekyll` alone while leaving conflicting static pages in place.
 
