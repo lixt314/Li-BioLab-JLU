@@ -14,7 +14,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_URL = 'https://lixt314.github.io/Li-BioLab-JLU/'
-ASSET_VERSION = '20261213-home-news'
+ASSET_VERSION = '20261213-selected-news'
 PAPERS = json.loads((ROOT / 'assets/data/publications.json').read_text(encoding='utf-8'))
 PAPER_MAP = {p['id']: p for p in PAPERS}
 RESEARCH = json.loads((ROOT / 'assets/data/research.json').read_text(encoding='utf-8'))
@@ -129,7 +129,8 @@ def news_items(items):
         paper=PAPER_MAP.get(item.get('paper_id'))
         url=paper['url'] if paper else item.get('source_url')
         title=external(url,item['title']) if url else escape(item['title'])
-        rows.append(f'<li class="news-item" id="{escape(item["id"],quote=True)}"><div class="news-meta"><time datetime="{item["date"]}">{date_label}</time><span>{escape(item["category"])}</span></div><div class="news-copy"><h3>{title}</h3><p>{escape(item["message"])}</p></div></li>')
+        celebration=t(item['icon'],'span','class="news-celebration" aria-hidden="true"') if item.get('icon') else ''
+        rows.append(f'<li class="news-item" id="{escape(item["id"],quote=True)}"><div class="news-meta"><time datetime="{item["date"]}">{date_label}</time><span>{escape(item["category"])}</span></div><div class="news-copy"><h3>{title}</h3><p>{celebration}{escape(item["message"])}</p></div></li>')
     return '<ol class="news-list">'+''.join(rows)+'</ol>'
 
 def recent_news():
@@ -158,7 +159,7 @@ def home():
 <div class="identity-strip"><div class="container identity-inner"><div><div class="identity-name"><strong><a href="./cv/">Xiangtao Li</a></strong></div><div class="identity-affiliation"><strong>Jilin University</strong><span>School of Artificial Intelligence</span><span class="secondary-affiliation">Also affiliated with Northeast Normal University</span></div></div><div class="academic-links">{external(SCHOLAR,'Google Scholar')}{external(ORCID,'ORCID')}{external(GITHUB,'GitHub')}</div></div></div>
 <section class="section home-research" id="research"><div class="container"><div class="section-heading"><div>{t('Research program','p','class="eyebrow"')}{t('From molecular regulation to tissue function.','h2')}</div>{nav_link('./research/','Explore our research').replace('<a ','<a class="text-link" ',1)}</div>{direction_cards(compact=True)}</div></section>
 {recent_news()}
-<section class="section selected-section" id="publications"><div class="container"><div class="section-heading"><div>{t('Selected publications','p','class="eyebrow"')}{t('Recent & selected work','h2')}</div>{nav_link('./publications_Xiangtao/','All publications').replace('<a ','<a class="text-link" ',1)}</div>{selected_papers(['mental-health-review','omidos','scmagca','4d-atlas'],summaries=False)}</div></section>
+<section class="section selected-section" id="publications"><div class="container"><div class="section-heading"><div>{t('Selected publications','p','class="eyebrow"')}{t('Recent & selected work','h2')}</div>{nav_link('./publications_Xiangtao/','All publications').replace('<a ','<a class="text-link" ',1)}</div>{selected_papers()}</div></section>
 <section class="section home-contact" id="contact"><div class="container home-contact-grid"><div><h2>Contact & opportunities</h2><a class="email-link" href="mailto:lixt314@jlu.edu.cn">lixt314@jlu.edu.cn</a><p class="home-quick-links"><a href="./group/">Meet the group</a><a href="./cv/">About Xiangtao Li</a></p></div><aside class="home-admissions" lang="zh-CN" aria-labelledby="home-phd-heading"><h3 id="home-phd-heading">博士招生｜2027 年 9 月入学</h3><p>吉林大学每年有 <strong>2 个博士招生名额</strong>；东北师范大学现有 <strong>1 个博士招生名额</strong>。</p><a class="text-link" href="./contact/#phd-admissions">招生与联系方式</a></aside></div></section>'''
 
 def page_hero(eyebrow_en,title_en,intro_en,actions=''):
@@ -216,14 +217,17 @@ def group_page():
     for m in MEMBERS:
         if m.get('principal_investigator'):continue
         url='./'+m['id']+'/'
-        cards.append(f'<article class="member-card"><a class="member-portrait-link" href="{url}" aria-label="View {escape(m["name"],quote=True)}’s profile">{member_avatar(m)}</a><h3>{nav_link(url,m["name"])}</h3><p>{escape(m["focus"])}</p>{nav_link(url,"View profile →").replace("<a ","<a class=\"text-link\" ",1)}</article>')
+        links=nav_link(url,'View profile →').replace('<a ','<a class="text-link" ',1)
+        if m.get('website'):links+=external(m['website'],'Personal website','text-link')
+        cards.append(f'<article class="member-card"><a class="member-portrait-link" href="{url}" aria-label="View {escape(m["name"],quote=True)}’s profile">{member_avatar(m)}</a><h3>{nav_link(url,m["name"])}</h3><p>{escape(m["focus"])}</p><div class="member-links">{links}</div></article>')
     people='<section class="group-people"><p class="eyebrow">People</p><h2>Group members</h2><div class="member-grid">'+''.join(cards)+'</div></section>' if cards else ''
     join='<section class="group-join"><div><p class="eyebrow">Opportunities</p><h2>Join the group</h2><p>We welcome students interested in computational biology, bioinformatics and artificial intelligence.</p></div>'+nav_link('../contact/','Contact & opportunities').replace('<a ','<a class="button" ',1)+'</section>'
     return intro+f'<section class="page-content"><div class="container">{pi}{people}{join}</div></section>'
 
 def member_page(member):
     breadcrumb=f'<nav class="breadcrumbs" aria-label="Breadcrumb">{nav_link("../../","Home")}<span aria-hidden="true">/</span>{nav_link("../","Group")}<span aria-hidden="true">/</span><span>{escape(member["name"])}</span></nav>'
-    hero=f'<section class="page-hero member-hero"><div class="container">{breadcrumb}<div class="member-hero-inner">{member_avatar(member,"../../")}<div><p class="eyebrow">Li Lab · Group</p><h1>{escape(member["name"])}</h1><p class="lede">{escape(member["focus"])}</p></div></div></div></section>'
+    website=f'<div class="actions">{external(member["website"],"Personal website","text-link")}</div>' if member.get('website') else ''
+    hero=f'<section class="page-hero member-hero"><div class="container">{breadcrumb}<div class="member-hero-inner">{member_avatar(member,"../../")}<div><p class="eyebrow">Li Lab · Group</p><h1>{escape(member["name"])}</h1><p class="lede">{escape(member["focus"])}</p>{website}</div></div></div></section>'
     overview=''.join(t(p,'p') for p in member['bio'])
     directions=''.join(nav_link('../../research/'+area+'/',next(d['en'] for d in DIRECTIONS if d['id']==area)) for area in member['areas'])
     return hero+f'<section class="page-content"><div class="container member-reading"><section class="member-bio"><p class="eyebrow">Research</p><h2>Research contributions</h2>{overview}{paper_references(member["paper_ids"])}<nav class="member-directions" aria-label="Related research directions">{directions}</nav></section>{related_publications(member["paper_ids"],"Selected publications")}<p class="back-link">{nav_link("../","← Back to the group")}</p></div></section>'

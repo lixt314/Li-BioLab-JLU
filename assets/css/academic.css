@@ -83,7 +83,7 @@
 .member-portrait-link:hover{text-decoration:none}
 .member-card h3{font-family:var(--serif);font-size:1.55rem;font-weight:400;margin-bottom:9px}
 .member-card p{font-size:.88rem;color:var(--muted);margin-bottom:24px}
-.member-card>.text-link{font-size:.82rem;margin-top:auto}
+.member-links{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:.82rem;margin-top:auto}
 .group-join{display:flex;align-items:center;justify-content:space-between;gap:40px;margin-top:70px;background:var(--pale);padding:34px 40px;border-left:3px solid var(--teal)}
 .group-join h2{font-size:2rem;margin-bottom:15px}
 .group-join p:last-child{margin-bottom:0;color:var(--muted);max-width:630px;font-size:.92rem}
@@ -131,6 +131,7 @@
 .news-copy h3{font-family:var(--serif);font-size:1.4rem;line-height:1.4;font-weight:400;margin-bottom:7px}
 .news-copy h3 a{color:var(--ink)}
 .news-copy>p{font-size:1rem;line-height:1.75;margin:0;color:var(--muted)}
+.news-celebration{display:inline-block;margin-right:.45em;font-size:1.05em;line-height:1;vertical-align:-.05em}
 .news-more{margin-top:20px}
 .news-more summary{cursor:pointer;color:var(--teal);font-size:.875rem;font-weight:600;padding:10px 0}
 .news-more[open] summary{margin-bottom:10px}
@@ -141,7 +142,7 @@
 .home-research .research-card .research-question{font-size:1rem;line-height:1.65;margin-bottom:0}
 .home-research .direction-link{margin-top:17px;padding-top:12px;font-size:.875rem}
 .home-main .selected-paper{padding:22px 0}
-.home-main .paper-main h3{font-size:1.25rem;margin-bottom:0}
+.home-main .paper-main h3{font-size:1.25rem;margin-bottom:8px}
 .home-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
 .home-contact h2{font-size:2rem;margin-bottom:18px}
 .home-contact .email-link{font-size:1.6rem;margin-bottom:18px}

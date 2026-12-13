@@ -12,7 +12,7 @@ Academic website for **Decoding Cell Function with AI**, led by Xiangtao Li at *
 - Epigenomic regulation & 3D genomes
 - RNA regulation & molecular recognition
 
-The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, a homepage News section, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. The compact homepage shows four research summaries, four recent news items immediately above the selected papers, four representative papers and a short contact/admissions section; full biographies, resources and admissions details are available on their own pages. It uses static HTML, CSS and JavaScript with no JavaScript library dependencies or third-party font requests. A single compact Stats4U map in the homepage footer provides public visitor geography and recorded-visit statistics.
+The site provides English pages with a Chinese PhD recruitment notice, four illustrated research narratives, a homepage News section, a searchable bibliography, a Group directory, individual profiles, academic service, resources and contact details. The homepage shows four research summaries, four recent news items immediately above the selected papers, the complete eleven-paper selection with summaries, and a short contact/admissions section; full biographies, resources and admissions details are available on their own pages. It uses static HTML, CSS and JavaScript with no JavaScript library dependencies or third-party font requests. A single compact Stats4U map in the homepage footer provides public visitor geography and recorded-visit statistics.
 
 ## Visitor statistics
 
@@ -34,9 +34,9 @@ The **Research code** cards link to the group's organization: https://github.com
 - **News:** edit `assets/data/news.json`. News appears only on the homepage, immediately before Recent & selected work, with no top navigation link or standalone page. The four newest entries are visible; any earlier entries can be expanded inline. See the News section below for the entry format.
 - **Publications:** edit `assets/data/publications.json`. A paper has a stable `id`, year, title, authors, venue, DOI or discovery URL, research area, optional method name and optional English summary.
 - **Research stories and figure captions:** edit `assets/data/research.json`. Each direction contains the scientific question, two source-backed research stories, original figures and related publication IDs.
-- **Group and member profiles:** edit `assets/data/members.json`. Each member has a stable ID, name, research overview, publication IDs and optional photo. A profile is generated at `/group/<id>/`; the PI retains the existing `/cv/` URL. Do not infer current positions or degrees from paper authorship.
+- **Group and member profiles:** edit `assets/data/members.json`. Each member has a stable ID, name, research overview, publication IDs and optional photo and `website` URL. The personal website link appears on the member's Group card and profile. A profile is generated at `/group/<id>/`; the PI retains the existing `/cv/` URL. Do not infer current positions or degrees from paper authorship.
 - **Homepage, biography, recruitment and contact text:** edit `scripts/build_academic_site.py`.
-- **Selected publications:** the compact homepage calls `selected_papers()` with four IDs: `mental-health-review`, `omidos`, `scmagca` and `4d-atlas`, one each from Nature Mental Health, PNAS, Nature Communications and Nucleic Acids Research. The original eleven featured bibliography records, including all six Nature Communications papers, remain in `publications.json` and on the full Publications page.
+- **Selected publications:** the homepage calls `selected_papers()` to show all eleven original selections with their summaries: one Nature Mental Health paper, one PNAS paper, all six Nature Communications papers and three Nucleic Acids Research papers. These include both scMGCA (2023) and 4D-atlas. The full bibliography remains on the Publications page.
 - **Paper figures:** original assets and license notes are in `assets/figures/`. Source URLs, attribution, license and modification status are retained in `research.json` and displayed beside each figure.
 - **Appearance:** edit `assets/css/academic.css`.
 - **Navigation and publication filters:** edit `assets/js/academic.js`.
@@ -52,9 +52,9 @@ The script refreshes the production HTML files in the repository root and genera
 
 ## News
 
-Each entry in `assets/data/news.json` has a stable URL-safe `id`, a `date` in `YYYY-MM-DD` format, a short `category`, `title` and `message`. Publication announcements also have a `paper_id` from `publications.json`; the news title links directly to the paper DOI. For other updates, such as awards or talks, omit `paper_id` and optionally provide `source_url` to link the news title to a supporting page. Write all public text in English.
+Each entry in `assets/data/news.json` has a stable URL-safe `id`, a `date` in `YYYY-MM-DD` format, a short `category`, `title` and `message`. An optional `icon` adds a small decorative celebration symbol before the message. Publication announcements also have a `paper_id` from `publications.json`; the news title links directly to the paper DOI. For other updates, such as awards or talks, omit `paper_id` and optionally provide `source_url` to link the news title to a supporting page. Write all public text in English.
 
-The first entries celebrate the first authors of the group's 2026 Nature Communications and PNAS papers: scMAGCA, BRIDGE, OmiDos and GARDEN. Each message names only the first-listed author, as requested by the site owner, and congratulates the team collectively. Dates use the publishers' first online publication dates, not acceptance dates, issue dates or later version-of-record dates. Supporting publisher URLs are retained in each entry. No unconfirmed award announcements are included.
+The first entries celebrate the first authors of the group's 2026 Nature Communications and PNAS papers: scMAGCA, BRIDGE, OmiDos and GARDEN. Each message congratulates only the first-listed author, as requested by the site owner, with a small confetti or fireworks icon. Dates use the publishers' first online publication dates, not acceptance dates, issue dates or later version-of-record dates. Supporting publisher URLs are retained in each entry. No unconfirmed award announcements are included.
 
 After adding or editing entries, run `python3 scripts/build_academic_site.py` and commit the source plus generated HTML. The date ordering and the four visible items are computed during the build. Any earlier items remain on the homepage under an expandable Earlier news section. The former `/news/` URL redirects to `/#news` and is excluded from the sitemap. Software and data resources are available on `/Link/`; their former homepage section is not displayed. News is part of the existing static GitHub Pages site and requires no extra service or publishing workflow.
 
@@ -107,7 +107,7 @@ Original Jekyll template sources remain in the repository for reference and roll
 
 ## Validation and rollback
 
-The site is checked in a browser for desktop and mobile layouts, mobile navigation, keyword search and research-area/year filters. Research and member links are checked at both directory depths. The latest content update has 21 HTML pages, 8 original paper figures, 4 homepage paper selections, 4 news entries and 46 bibliography records. Static validation checks the production pages, internal links, anchors, unique IDs and required image/input labels.
+The site is checked in a browser for desktop and mobile layouts, mobile navigation, keyword search and research-area/year filters. Research and member links are checked at both directory depths. The latest content update has 21 HTML pages, 8 original paper figures, 11 homepage paper selections, 4 news entries and 46 bibliography records. Static validation checks the production pages, internal links, anchors, unique IDs and required image/input labels.
 
 To restore the previous website, revert the complete redesign commit, including `.nojekyll` and the new static entry points, and let GitHub Pages deploy the resulting commit. Do not remove `.nojekyll` alone while leaving conflicting static pages in place.
 
@@ -118,6 +118,8 @@ The shared recruitment notice on the homepage and contact page remains in Chines
 ## Group profiles
 
 The directory includes Xiangtao Li, Yunhe Wang, Zhuohan Yu and Yuning Yang, as supplied by the site owner. Xiangtao Li uses the existing `Xiangtao.png` portrait. The other profiles use name initials until individual photos are supplied. Research summaries and publication associations were checked against the full author names in primary publication records; no unconfirmed position, degree, contact address or enrollment year is displayed.
+
+Yunhe Wang's personal homepage, supplied by the site owner, is linked from his Group card and profile: https://wangyh082.github.io/.
 
 ## Reproduced figures
 
