@@ -13,7 +13,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_URL = 'https://lixt314.github.io/Li-BioLab-JLU/'
-ASSET_VERSION = '20261213-visitors'
+ASSET_VERSION = '20261213-compact-map'
 PAPERS = json.loads((ROOT / 'assets/data/publications.json').read_text(encoding='utf-8'))
 PAPER_MAP = {p['id']: p for p in PAPERS}
 RESEARCH = json.loads((ROOT / 'assets/data/research.json').read_text(encoding='utf-8'))
@@ -22,8 +22,8 @@ SCHOLAR = 'https://scholar.google.com/citations?hl=en&user=Il0-1BUAAAAJ&view_op=
 ORCID = 'https://orcid.org/0000-0002-8716-9823'
 GITHUB = 'https://github.com/lixt314'
 RESEARCH_CODE = 'https://github.com/CodeBio-JLU'
-VISITOR_STATS_URL = 'https://info.flagcounter.com/fzfF'
-VISITOR_MAP_URL = 'https://s05.flagcounter.com/map/fzfF/size_s/txt_183A38/border_FFFFFF/pageviews_1/viewers_3/flags_0/'
+VISITOR_STATS_URL = 'https://www.stats4u.net/live/1260777466'
+VISITOR_MAP_URL = 'https://www.stats4u.net/c/1260777466-4507.png?p=%2FLi-BioLab-JLU%2F'
 DESCRIPTION = 'Decoding cell function with AI. Xiangtao Li’s group at Jilin University studies cell states, tissue organization, chromatin regulation and RNA–protein recognition.'
 
 def t(en, tag='span', attrs=''):
@@ -37,14 +37,10 @@ def nav_link(url, en, current=False):
     return t(en, 'a', f'href="{url}"' + (' aria-current="page"' if current else ''))
 
 def visitor_statistics():
-    return f'''<section class="container visitor-statistics" aria-labelledby="visitor-heading">
-  <div class="visitor-summary"><h2 id="visitor-heading">Visitors</h2>
-    <p>Countries and regions visiting our website.</p>
-    <p>{external(VISITOR_STATS_URL,'View visitor statistics','text-link')}</p>
-    <p class="visitor-note">Approximate locations. Page views include repeat visits.<br>Statistics by Flag Counter · {external('https://www.flagcounter.com/privacy.html','Privacy')}</p>
-  </div>
-  <a class="visitor-map" href="{VISITOR_STATS_URL}" target="_blank" rel="noopener noreferrer" aria-label="View visitor map and page-view statistics"><img src="{VISITOR_MAP_URL}" alt="World map of visitor countries and regions, with total page views" width="400" height="205" loading="eager" decoding="async" referrerpolicy="strict-origin-when-cross-origin"></a>
-</section>'''
+    return f'''<figure class="visitor-widget">
+  <a class="visitor-map" href="{VISITOR_STATS_URL}" target="_blank" rel="noopener noreferrer" aria-label="View homepage visitor statistics"><img src="{VISITOR_MAP_URL}" alt="Homepage visitor locations and today's recorded visits" width="520" height="283" loading="eager" decoding="async" referrerpolicy="strict-origin-when-cross-origin"></a>
+  <figcaption>{external(VISITOR_STATS_URL,'Visitor statistics')}<span aria-hidden="true"> · </span>{external('https://www.stats4u.net/en/privacy','Privacy')}</figcaption>
+</figure>'''
 
 def layout(content, title_en, path='', current='', description=DESCRIPTION, person=None):
     depth = len(Path(path).parts) if path.endswith('/') else max(0, len(Path(path).parts)-1)
@@ -81,7 +77,7 @@ def layout(content, title_en, path='', current='', description=DESCRIPTION, pers
   <div class="nav-wrap"><nav class="main-nav" id="main-nav" aria-label="Main navigation">{nav}</nav><button type="button" class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button></div>
 </div></header>
 <main id="main">{content}</main>
-<footer class="site-footer">{visitor_statistics()}<div class="container footer-inner"><div>© 2026 Xiangtao Li · Jilin University<br>{t('Decoding Cell Function with AI')}</div><nav class="footer-links" aria-label="Footer">{nav_link(base+'Professional/','Academic service')}{nav_link(base+'Link/','Resources')}{external(GITHUB,'GitHub')}</nav></div></footer>
+<footer class="site-footer"><div class="container footer-inner{' home-footer' if not path else ''}"><div>© 2026 Xiangtao Li · Jilin University<br>{t('Decoding Cell Function with AI')}</div><nav class="footer-links" aria-label="Footer">{nav_link(base+'Professional/','Academic service')}{nav_link(base+'Link/','Resources')}{external(GITHUB,'GitHub')}</nav>{visitor_statistics() if not path else ''}</div></footer>
 </body></html>'''
 
 ICONS = {
