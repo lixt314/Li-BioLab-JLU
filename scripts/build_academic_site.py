@@ -48,6 +48,7 @@ def layout(content, title_en, path='', current='', description=DESCRIPTION, pers
     depth = len(Path(path).parts) if path.endswith('/') else max(0, len(Path(path).parts)-1)
     base = '../' * depth or './'
     canonical = PUBLIC_URL + path
+    css_version = '20261217-news' if not path else ASSET_VERSION
     full_en = title_en + ' | Xiangtao Li · Li Lab' if title_en else 'Li Lab · Jilin University | Decoding Cell Function with AI'
     nav = ''.join([nav_link(base+'research/', 'Research', current=='research'),nav_link(base+'publications_Xiangtao/', 'Publications', current=='publications'),nav_link(base+'group/', 'Group', current=='group'),nav_link(base+'cv/', 'About', current=='about'),nav_link(base+'contact/', 'Contact', current=='contact')])
     schema = json.dumps({'@context':'https://schema.org','@type':'Person','name':'Xiangtao Li','url':PUBLIC_URL,'jobTitle':'Professor','email':'lixt314@jlu.edu.cn','affiliation':[{'@type':'CollegeOrUniversity','name':'Jilin University'},{'@type':'CollegeOrUniversity','name':'Northeast Normal University'}],'sameAs':[SCHOLAR,ORCID,GITHUB]},ensure_ascii=False)
@@ -68,7 +69,7 @@ def layout(content, title_en, path='', current='', description=DESCRIPTION, pers
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{PUBLIC_URL}assets/visuals/research-overview.svg">
   <link rel="icon" type="image/svg+xml" href="{base}assets/visuals/favicon.svg">
-  <link rel="stylesheet" href="{base}assets/css/academic.css?v={ASSET_VERSION}">
+  <link rel="stylesheet" href="{base}assets/css/academic.css?v={css_version}">
   <script defer src="{base}assets/js/academic.js?v={ASSET_VERSION}"></script>
   <script type="application/ld+json">{schema}</script>
 </head>
@@ -137,14 +138,25 @@ def news_items(items):
         paper=PAPER_MAP.get(item.get('paper_id'))
         url=paper['url'] if paper else item.get('source_url')
         title=external(url,item['title']) if url else escape(item['title'])
-        celebration=t(item['icon'],'span','class="news-celebration" aria-hidden="true"') if item.get('icon') else ''
-        rows.append(f'<li class="news-item" id="{escape(item["id"],quote=True)}"><div class="news-meta"><time datetime="{item["date"]}">{date_label}</time><span>{escape(item["category"])}</span></div><div class="news-copy"><h3>{title}</h3><p>{celebration}{escape(item["message"])}</p></div></li>')
+        if not url and item.get('journal'):
+            journal=escape(item['journal'])
+            title=title.replace(journal, f'<em>{journal}</em>', 1)
+        if item.get('message'):
+            icon=t(item['icon'],'span','class="news-celebration" aria-hidden="true"') if item.get('icon') else ''
+            stop='' if item['title'].endswith(('.', '!', '?')) else '.'
+            headline=f'{title}{stop} {icon}{escape(item["message"])}'
+        else:
+            headline=f'<strong>{title}</strong>'
+        rows.append(f'<li class="news-item" id="{escape(item["id"],quote=True)}">'
+                    f'<time class="news-meta" datetime="{published.isoformat()}">{date_label}</time>'
+                    f'<h3 class="news-copy">{headline}</h3></li>')
     return '<ol class="news-list">'+''.join(rows)+'</ol>'
 
 def recent_news():
     items=sorted(NEWS,key=lambda item:item['date'],reverse=True)
-    earlier='<details class="news-more"><summary>Earlier news</summary>'+news_items(items[4:])+'</details>' if len(items)>4 else ''
-    return '<section class="section home-news" id="news" aria-labelledby="news-heading"><div class="container"><div class="section-heading"><h2 id="news-heading">News</h2></div>'+news_items(items[:4])+earlier+'</div></section>'
+    visible=5
+    earlier='<details class="news-more"><summary>Earlier news</summary>'+news_items(items[visible:])+'</details>' if len(items)>visible else ''
+    return '<section class="section home-news" id="news" aria-labelledby="news-heading"><div class="container"><div class="section-heading"><h2 id="news-heading">News</h2></div>'+news_items(items[:visible])+earlier+'</div></section>'
 
 def admissions():
     return '''<aside class="admissions">
@@ -259,11 +271,11 @@ def biography_page():
     intro=page_hero('Principal investigator','Xiangtao Li','Professor at Jilin University, working on artificial intelligence for decoding cell function.')
     milestones=[('2020–present','Professor & Principal Investigator','Jilin University'),('2017–2019','Senior Research Associate','City University of Hong Kong'),('2015–2016','Academic Visitor','University of Surrey, United Kingdom'),('2015','Ph.D. in Computer Science','Northeast Normal University'),('2012','M.Eng. in Computer Science','Northeast Normal University')]
     timeline=''.join(f'<li><time>{year}</time><div>{t(en,"strong")}{t(inst)}</div></li>' for year,en,inst in milestones)
-    return intro+f'''<section class="page-content"><div class="container reading-layout"><aside class="page-aside profile-aside"><img class="profile-portrait" src="../Xiangtao.png" width="1800" height="1800" alt="Portrait of Xiangtao Li"><strong>Xiangtao Li</strong><span class="profile-affiliation">School of Artificial Intelligence<br><strong>Jilin University</strong></span>{t('Changchun, China')}<a href="mailto:lixt314@jlu.edu.cn">lixt314@jlu.edu.cn</a>{external(SCHOLAR,'Google Scholar')}{external(ORCID,'ORCID')}</aside><div class="prose">{t('Current appointments','h2')}<p><strong>{t('Professor, School of Artificial Intelligence, Jilin University.')}</strong></p><p>{t('Dean, School of Information Science and Technology, Northeast Normal University.')}</p>{t('Research','h2')}{t('My research focuses on decoding cell function with artificial intelligence. We study how molecular regulation gives rise to cellular identities and tissue organization, bringing together single-cell and spatial multiomics, epigenomic regulation and three-dimensional genomes, and RNA–protein recognition. Interpretable machine learning connects these measurements to questions about development and disease.','p')}{t('Education & academic experience','h2')}<ol class="timeline">{timeline}</ol>{t('Selected honors','h2')}<ul><li>{t('National high-level young talent program')}</li><li>{t('MIT Technology Review China: Innovators in Intelligent Computing')}</li><li>{t('Jilin Provincial Innovative and Top-notch Talent')}</li><li>{t('World’s Top 2% Scientists, 2020–2024')}</li></ul>{t('Academic service','h2')}<p>{t('Editorial board member of Genome Biology, Communications Biology and BMC Biology.')}</p>{nav_link('../Professional/','View academic service').replace('<a ','<a class="text-link" ',1)}</div></div></section>'''
+    return intro+f'''<section class="page-content"><div class="container reading-layout"><aside class="page-aside profile-aside"><img class="profile-portrait" src="../Xiangtao.png" width="1800" height="1800" alt="Portrait of Xiangtao Li"><strong>Xiangtao Li</strong><span class="profile-affiliation">School of Artificial Intelligence<br><strong>Jilin University</strong></span>{t('Changchun, China')}<a href="mailto:lixt314@jlu.edu.cn">lixt314@jlu.edu.cn</a>{external(SCHOLAR,'Google Scholar')}{external(ORCID,'ORCID')}</aside><div class="prose">{t('Current appointments','h2')}<p><strong>{t('Professor, School of Artificial Intelligence, Jilin University.')}</strong></p><p>{t('Dean, School of Information Science and Technology, Northeast Normal University.')}</p>{t('Research','h2')}{t('My research focuses on decoding cell function with artificial intelligence. We study how molecular regulation gives rise to cellular identities and tissue organization, bringing together single-cell and spatial multiomics, epigenomic regulation and three-dimensional genomes, and RNA–protein recognition. Interpretable machine learning connects these measurements to questions about development and disease.','p')}{t('Education & academic experience','h2')}<ol class="timeline">{timeline}</ol>{t('Selected honors','h2')}<ul><li>{t('National high-level young talent program')}</li><li>{t('MIT Technology Review China: Innovators in Intelligent Computing')}</li><li>{t('Jilin Provincial Innovative and Top-notch Talent')}</li><li>{t('World’s Top 2% Scientists, 2020–2024')}</li></ul>{t('Academic service','h2')}<p>{t('I am an Academic Editor for PLOS Computational Biology and serve on the editorial boards of Genome Biology, Communications Biology and BMC Biology.')}</p>{nav_link('../Professional/','View academic service').replace('<a ','<a class="text-link" ',1)}</div></div></section>'''
 
 def service_page():
-    journals=['Nature Computational Science','Nature Communications','PNAS','American Journal of Human Genetics','Cell Genomics','Cell Reports Methods','Cell Reports Physical Science','Genome Biology','Bioinformatics','Briefings in Bioinformatics','PLOS Computational Biology','IEEE Transactions on Evolutionary Computation','IEEE Transactions on Engineering Management','IEEE Transactions on Vehicular Technology']
-    return page_hero('Community','Academic service','Editorial and peer-review contributions to computational biology and artificial intelligence.')+f'''<section class="page-content"><div class="container reading-layout"><aside class="page-aside"><strong>Xiangtao Li</strong>{nav_link('../cv/','Academic biography')}{nav_link('../publications_Xiangtao/','Publications')}</aside><div class="prose">{t('Editorial boards','h2')}<ul class="service-list"><li>Genome Biology</li><li>Communications Biology</li><li>BMC Biology</li></ul>{t('Selected reviewing service','h2')}<ul class="service-list">{''.join('<li>'+j+'</li>' for j in journals)}</ul></div></div></section>'''
+    journals=['Nature Computational Science','Nature Communications','PNAS','American Journal of Human Genetics','Cell Genomics','Cell Reports Methods','Cell Reports Physical Science','Genome Biology','Bioinformatics','Briefings in Bioinformatics','IEEE Transactions on Evolutionary Computation','IEEE Transactions on Engineering Management','IEEE Transactions on Vehicular Technology']
+    return page_hero('Community','Academic service','Editorial and peer-review contributions to computational biology and artificial intelligence.')+f'''<section class="page-content"><div class="container reading-layout"><aside class="page-aside"><strong>Xiangtao Li</strong>{nav_link('../cv/','Academic biography')}{nav_link('../publications_Xiangtao/','Publications')}</aside><div class="prose">{t('Editorial boards','h2')}<ul class="service-list"><li>Genome Biology</li><li>Communications Biology</li><li>BMC Biology</li><li>PLOS Computational Biology (Academic Editor)</li></ul>{t('Selected reviewing service','h2')}<ul class="service-list">{''.join('<li>'+j+'</li>' for j in journals)}</ul></div></div></section>'''
 
 def contact_page():
     return page_hero('Contact','Contact & opportunities','For research discussions, collaboration enquiries and prospective student applications.')+f'''<section class="section"><div class="container contact-grid"><div class="contact-details"><div class="contact-detail">{t('Email','h3')}<a class="email-link" href="mailto:lixt314@jlu.edu.cn">lixt314@jlu.edu.cn</a><p>{t('Preferred contact address')}</p></div><div class="contact-detail">{t('Additional email addresses','h3')}<a href="mailto:lixt314@nenu.edu.cn">lixt314@nenu.edu.cn</a><br><a href="mailto:lixt314@gmail.com">lixt314@gmail.com</a></div><div class="contact-detail">{t('Affiliations','h3')}<p><strong>{t('School of Artificial Intelligence, Jilin University')}</strong><br>{t('School of Information Science and Technology, Northeast Normal University')}<br>{t('Changchun, China')}</p></div><div class="academic-links">{external(SCHOLAR,'Google Scholar')}{external(ORCID,'ORCID')}{external(GITHUB,'GitHub')}</div></div>{admissions()}</div></section>'''
